@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 100" fill="none">
+  <defs>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A68A3A"/>
+      <stop offset="50%" stop-color="#C9A84C"/>
+      <stop offset="100%" stop-color="#E0C872"/>
+    </linearGradient>
+    <linearGradient id="goldSubtle" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#C9A84C" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#E0C872" stop-opacity="0.3"/>
+    </linearGradient>
+    <linearGradient id="whiteGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#D0CCC4"/>
+    </linearGradient>
+    <clipPath id="eClip">
+      <rect x="8" y="16" width="42" height="68" rx="2"/>
+    </clipPath>
+  </defs>
+
+  <!-- Background plate (optional, remove for transparent) -->
+  <!-- <rect width="400" height="100" rx="12" fill="#08080A"/> -->
+
+  <!-- === E === -->
+  <g>
+    <!-- Vertical bar -->
+    <rect x="12" y="18" width="12" height="64" rx="1" fill="url(#whiteGrad)"/>
+    <!-- Top horizontal -->
+    <rect x="12" y="18" width="38" height="11" rx="1" fill="url(#whiteGrad)"/>
+    <!-- Middle horizontal (gold accent) -->
+    <rect x="12" y="44" width="30" height="11" rx="1" fill="url(#goldGrad)"/>
+    <!-- Bottom horizontal -->
+    <rect x="12" y="71" width="38" height="11" rx="1" fill="url(#whiteGrad)"/>
+  </g>
+
+  <!-- === T === -->
+  <g>
+    <!-- Top horizontal -->
+    <rect x="58" y="18" width="42" height="11" rx="1" fill="url(#whiteGrad)"/>
+    <!-- Vertical bar (centered) -->
+    <rect x="73" y="18" width="12" height="64" rx="1" fill="url(#whiteGrad)"/>
+  </g>
+
+  <!-- === F === -->
+  <g>
+    <!-- Vertical bar -->
+    <rect x="108" y="18" width="12" height="64" rx="1" fill="url(#whiteGrad)"/>
+    <!-- Top horizontal -->
+    <rect x="108" y="18" width="38" height="11" rx="1" fill="url(#whiteGrad)"/>
+    <!-- Middle horizontal (gold accent) -->
+    <rect x="108" y="44" width="30" height="11" rx="1" fill="url(#goldGrad)"/>
+  </g>
+
+  <!-- === Divider line === -->
+  <rect x="160" y="22" width="2" height="56" rx="1" fill="url(#goldGrad)" opacity="0.5"/>
+
+  <!-- === "Open Finance" text === -->
+  <text x="176" y="46" font-family="'Inter', 'Helvetica Neue', sans-serif" font-size="16" font-weight="500" fill="#B0AAA0" letter-spacing="0.05em">Open Finance</text>
+
+  <!-- === Subtle tagline === -->
+  <text x="176" y="68" font-family="'Inter', 'Helvetica Neue', sans-serif" font-size="9" font-weight="400" fill="#7A7468" letter-spacing="0.15em" text-transform="uppercase">PRIVATE BANKING PARA TRADERS</text>
+
+  <!-- === Gold accent bar under Open Finance === -->
+  <rect x="176" y="52" width="40" height="1.5" rx="0.75" fill="url(#goldGrad)" opacity="0.6"/>
+</svg>

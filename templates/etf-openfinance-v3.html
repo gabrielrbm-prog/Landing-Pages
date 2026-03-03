@@ -1,0 +1,1554 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ETF Open Finance — Fintech especializada em crédito. Estruturação, reorganização e expansão estratégica para traders e profissionais do mercado financeiro.">
+  <meta name="theme-color" content="#C9A84C">
+  <meta property="og:title" content="ETF Open Finance — Private Banking para Traders">
+  <meta property="og:description" content="Estruturação, reorganização e expansão estratégica de crédito para performance no mercado financeiro.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>ETF Open Finance | Private Banking para Traders</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            heading: ['Instrument Serif', 'Georgia', 'serif'],
+            body: ['DM Sans', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            gold: { DEFAULT: '#C9A84C', light: '#E0C872', dark: '#A68A3A', dim: '#8B7333' },
+            surface: { 0: '#050508', 1: '#0A0A0F', 2: '#0F0F14', 3: '#16161D', 4: '#1E1E28', 5: '#282833' },
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --gold: #C9A84C;
+      --gold-light: #E0C872;
+      --gold-dark: #A68A3A;
+      --gold-glow: rgba(201,168,76,0.15);
+      --gold-glow-md: rgba(201,168,76,0.25);
+      --gold-glow-strong: rgba(201,168,76,0.4);
+      --bg-0: #050508;
+      --bg-1: #0A0A0F;
+      --bg-2: #0F0F14;
+      --bg-3: #16161D;
+      --bg-4: #1E1E28;
+      --text-1: #F5F0E8;
+      --text-2: #B0AAA0;
+      --text-3: #7A7468;
+      --border-subtle: rgba(201,168,76,0.08);
+      --border-gold: rgba(201,168,76,0.2);
+    }
+
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:auto}
+    body {
+      font-family:'DM Sans',-apple-system,sans-serif;
+      background:var(--bg-0); color:var(--text-1);
+      overflow-x:hidden;
+      -webkit-font-smoothing:antialiased;
+    }
+    ::selection{background:rgba(201,168,76,0.3);color:#fff}
+
+    /* ===== CINEMATIC PRELOADER ===== */
+    #loader {
+      position:fixed;inset:0;z-index:10000;
+      background:var(--bg-0);
+      display:flex;align-items:center;justify-content:center;flex-direction:column;gap:24px;
+    }
+    #loader.done { pointer-events:none; }
+    .loader-counter {
+      font-family:'Instrument Serif',Georgia,serif;
+      font-size:clamp(4rem,12vw,9rem); font-weight:300; letter-spacing:-0.04em;
+      color:var(--text-1); opacity:0.9; line-height:1;
+    }
+    .loader-label {
+      font-family:'DM Sans',sans-serif; font-size:0.65rem; font-weight:500;
+      letter-spacing:0.4em; text-transform:uppercase; color:var(--gold); opacity:0.6;
+    }
+    .loader-bar {
+      position:fixed; bottom:0; height:2px; background:linear-gradient(90deg,var(--gold-dark),var(--gold),var(--gold-light));
+      transform-origin:left; transition:none;
+    }
+    .loader-blinds { position:fixed;inset:0;display:flex;z-index:10001;pointer-events:none; }
+    .loader-blind { flex:1;background:var(--bg-0);transform-origin:top; }
+
+    /* ===== GRAIN ===== */
+    .grain::after {
+      content:'';position:fixed;inset:0;pointer-events:none;z-index:9998;opacity:0.022;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* ===== SCROLL PROGRESS ===== */
+    .scroll-progress{position:fixed;top:0;left:0;height:2px;z-index:200;background:linear-gradient(90deg,var(--gold-dark),var(--gold),var(--gold-light));transform-origin:left;transform:scaleX(0);will-change:transform}
+
+    /* ===== THREE.JS CANVAS ===== */
+    #hero-canvas {
+      position:absolute;inset:0;z-index:0;
+      pointer-events:none;
+    }
+
+    /* ===== TYPOGRAPHY ===== */
+    .font-heading{font-family:'Instrument Serif',Georgia,serif;font-weight:400}
+    .gold-text{background:linear-gradient(90deg,var(--gold-dark),var(--gold),var(--gold-light),var(--gold),var(--gold-dark));background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:goldShimmer 4s linear infinite}
+    @keyframes goldShimmer{to{background-position:200% center}}
+    .heading-fade{background:linear-gradient(180deg,#ffffff 0%,rgba(245,240,232,0.55) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .section-label{font-family:'DM Sans',sans-serif;font-size:0.65rem;font-weight:500;letter-spacing:0.35em;text-transform:uppercase;color:var(--gold)}
+
+    /* Split text chars */
+    .char { display:inline-block; will-change:transform,opacity; }
+    .word { display:inline-block; overflow:hidden; }
+    .word-inner { display:inline-block; will-change:transform; }
+
+    /* ===== GLASSMORPHISM ===== */
+    .glass{background:rgba(255,255,255,0.03);backdrop-filter:blur(32px) saturate(150%);-webkit-backdrop-filter:blur(32px) saturate(150%);border:1px solid rgba(255,255,255,0.05)}
+    .glass-gold{background:rgba(201,168,76,0.03);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid var(--border-gold)}
+    .glass-card{background:linear-gradient(135deg,rgba(255,255,255,0.04),rgba(255,255,255,0.01));backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.06)}
+
+    /* ===== NAV ===== */
+    nav{transition:all 0.5s cubic-bezier(0.4,0,0.2,1)}
+    nav.scrolled{background:rgba(5,5,8,0.95)!important;backdrop-filter:blur(32px)!important;-webkit-backdrop-filter:blur(32px)!important;border-bottom:1px solid var(--border-subtle);box-shadow:0 4px 30px rgba(0,0,0,0.3)}
+
+    /* ===== BUTTONS ===== */
+    .btn-gold{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,var(--gold-dark),var(--gold),var(--gold-light));color:#08080A;font-family:'DM Sans',sans-serif;font-weight:600;padding:16px 36px;border-radius:12px;border:none;cursor:pointer;font-size:0.8rem;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;transition:all 0.4s cubic-bezier(0.23,1,0.32,1);position:relative;overflow:hidden}
+    .btn-gold::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0.3),transparent);opacity:0;transition:opacity 0.3s}
+    .btn-gold:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 0 60px var(--gold-glow-strong),0 16px 48px rgba(201,168,76,0.2)}
+    .btn-gold:hover::before{opacity:1}
+    .btn-outline{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:transparent;color:var(--gold);font-family:'DM Sans',sans-serif;font-weight:500;padding:16px 36px;border-radius:12px;border:1px solid rgba(201,168,76,0.25);cursor:pointer;font-size:0.8rem;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;transition:all 0.35s ease}
+    .btn-outline:hover{border-color:var(--gold);background:rgba(201,168,76,0.08);box-shadow:0 0 40px var(--gold-glow)}
+
+    /* ===== CUSTOM CURSOR (dual: dot + ring) ===== */
+    @media(hover:hover){
+      body{cursor:none}
+      a,button,[role="button"]{cursor:none}
+    }
+    .cursor-dot{position:fixed;width:6px;height:6px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:9999;mix-blend-mode:difference;transform:translate(-50%,-50%);opacity:0;transition:transform 0.15s,opacity 0.3s}
+    .cursor-ring{position:fixed;width:40px;height:40px;border:1px solid rgba(201,168,76,0.4);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);opacity:0;transition:width 0.3s,height 0.3s,border-color 0.3s,opacity 0.3s}
+    .cursor-ring.hover{width:64px;height:64px;border-color:var(--gold);background:rgba(201,168,76,0.04)}
+    .cursor-dot.hover{transform:translate(-50%,-50%) scale(0)}
+    .cursor-glow{position:fixed;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(201,168,76,0.05) 0%,transparent 65%);pointer-events:none;transform:translate(-50%,-50%);z-index:1;opacity:0;mix-blend-mode:screen}
+
+    /* ===== CREDIT CARDS ===== */
+    .credit-card{width:320px;height:200px;border-radius:16px;position:relative;overflow:hidden;box-shadow:0 25px 60px rgba(0,0,0,0.5),0 0 40px rgba(201,168,76,0.1);transition:transform 0.6s cubic-bezier(0.23,1,0.32,1),box-shadow 0.6s ease;transform-style:preserve-3d;perspective:1000px}
+    .card-platinum{background:linear-gradient(135deg,#1a1a2e 0%,#16213e 40%,#0f3460 100%)}
+    .card-gold{background:linear-gradient(135deg,#3d2e0a 0%,#5c4a1a 40%,#8B7333 70%,#A68A3A 100%)}
+    .card-black{background:linear-gradient(135deg,#0a0a0a 0%,#1a1a1a 40%,#2a2a2a 70%,#111 100%)}
+    .card-shine{position:absolute;inset:0;background:linear-gradient(135deg,transparent 30%,rgba(255,255,255,0.05) 50%,transparent 70%)}
+    .card-chip{width:36px;height:28px;border-radius:6px;background:linear-gradient(135deg,#C9A84C,#E0C872);position:relative;overflow:hidden}
+    .card-chip::after{content:'';position:absolute;inset:4px;border-radius:3px;border:1px solid rgba(0,0,0,0.2);background:linear-gradient(135deg,rgba(255,255,255,0.1),transparent)}
+    .card-diamond{width:16px;height:16px;transform:rotate(45deg);background:linear-gradient(135deg,var(--gold),var(--gold-light))}
+
+    /* ===== ANIMATED BORDER ===== */
+    @property --border-angle { syntax:'<angle>';initial-value:0deg;inherits:false }
+    .glow-border{position:relative;border-radius:16px;overflow:hidden}
+    .glow-border::before{content:'';position:absolute;inset:-1px;border-radius:inherit;background:conic-gradient(from var(--border-angle,0deg),transparent 60%,var(--gold) 80%,transparent 100%);animation:borderRotate 4s linear infinite;z-index:-1}
+    .glow-border::after{content:'';position:absolute;inset:1px;border-radius:inherit;background:var(--bg-3);z-index:-1}
+    @keyframes borderRotate{to{--border-angle:360deg}}
+
+    /* ===== GOLD DOT ===== */
+    .gold-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,var(--gold),var(--gold-light));box-shadow:0 0 12px var(--gold-glow-md)}
+
+    /* ===== STEP NUMBER ===== */
+    .step-num{font-family:'Instrument Serif',Georgia,serif;font-size:4.5rem;font-weight:400;line-height:0.9;letter-spacing:-0.03em;background:linear-gradient(180deg,var(--gold) 0%,rgba(201,168,76,0.15) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+    /* ===== PRODUCT CARDS ===== */
+    .product-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-top:3px solid var(--gold);border-radius:12px;padding:24px;transition:all 0.35s ease}
+    .product-card:hover{background:rgba(201,168,76,0.04);border-color:rgba(201,168,76,0.15);transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,0.3)}
+
+    /* ===== FAQ ===== */
+    .faq-item{border-bottom:1px solid rgba(255,255,255,0.06)}
+    .faq-answer{max-height:0;overflow:hidden;transition:max-height 0.5s cubic-bezier(0.4,0,0.2,1)}
+    .faq-item.active .faq-answer{max-height:300px}
+    .faq-item .faq-icon{transition:transform 0.4s cubic-bezier(0.4,0,0.2,1)}
+    .faq-item.active .faq-icon{transform:rotate(45deg)}
+
+    /* ===== TICKER ===== */
+    .ticker-track{display:flex;width:max-content;animation:ticker 40s linear infinite}
+    @keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+    /* ===== MOBILE MENU ===== */
+    .hamburger span{display:block;width:24px;height:2px;background:var(--text-1);transition:all 0.3s ease;border-radius:2px}
+    .hamburger.active span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+    .hamburger.active span:nth-child(2){opacity:0;transform:scaleX(0)}
+    .hamburger.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+    .mobile-menu{max-height:0;overflow:hidden;transition:max-height 0.5s cubic-bezier(0.4,0,0.2,1),opacity 0.3s;opacity:0}
+    .mobile-menu.active{max-height:400px;opacity:1}
+
+    /* ===== HORIZONTAL SCROLL SECTION ===== */
+    .plans-horizontal{display:flex;gap:32px;padding:0 5vw}
+    .plan-card{flex:0 0 380px;max-width:90vw}
+
+    /* ===== QUOTE CARDS ===== */
+    .quote-card{border-left:3px solid var(--gold);background:rgba(201,168,76,0.03);padding:24px 28px;border-radius:0 12px 12px 0}
+
+    /* ===== DIVIDER ===== */
+    .divider{height:1px;background:linear-gradient(90deg,transparent,rgba(201,168,76,0.15),transparent)}
+
+    /* ===== PLAN HIGHLIGHT ===== */
+    .plan-highlight{position:relative}
+    .plan-highlight::before{content:'MAIS POPULAR';position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--gold),var(--gold-light));color:#08080A;font-size:0.65rem;font-weight:800;letter-spacing:0.1em;padding:6px 20px;border-radius:20px;white-space:nowrap;z-index:2}
+
+    /* ===== PARALLAX DEPTH LAYERS ===== */
+    .depth-1{will-change:transform}
+    .depth-2{will-change:transform}
+
+    /* ===== VIDEO-LIKE SECTION TRANSITIONS ===== */
+    .section-clip{clip-path:inset(0);will-change:clip-path}
+
+    /* ===== FLOATING PARTICLES (CSS) ===== */
+    .particle{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--gold);opacity:0.15;pointer-events:none}
+
+    /* ===== 3D TILT ===== */
+    .tilt-card{will-change:transform;transform-style:preserve-3d;transition:transform 0.5s cubic-bezier(0.23,1,0.32,1)}
+    .tilt-card .shine{position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at var(--shine-x,50%) var(--shine-y,50%),rgba(255,255,255,0.08) 0%,transparent 50%);opacity:0;transition:opacity 0.3s}
+    .tilt-card:hover .shine{opacity:1}
+
+    /* ===== BIG NUMBER REVEAL ===== */
+    .big-num{font-family:'Instrument Serif',Georgia,serif;font-size:clamp(5.5rem,13vw,11rem);font-weight:400;line-height:0.8;letter-spacing:-0.04em;background:linear-gradient(180deg,rgba(201,168,76,0.12) 0%,rgba(201,168,76,0.02) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;user-select:none}
+
+    /* ===== COUNTER ===== */
+    .counter{font-variant-numeric:tabular-nums}
+
+    /* ===== SCROLLBAR ===== */
+    ::-webkit-scrollbar{width:6px}
+    ::-webkit-scrollbar-track{background:var(--bg-0)}
+    ::-webkit-scrollbar-thumb{background:var(--bg-4);border-radius:3px}
+    ::-webkit-scrollbar-thumb:hover{background:var(--gold-dim)}
+
+    /* ===== CLIP-PATH SECTION REVEALS ===== */
+    .clip-reveal{clip-path:inset(0 0 100% 0);will-change:clip-path}
+
+    /* ===== SCROLL VELOCITY SKEW ===== */
+    .skew-scroll{will-change:transform;transition:transform 0.15s ease-out}
+
+    /* ===== PARALLAX DEPTH ORBS ===== */
+    .hero-orb{position:absolute;border-radius:50%;pointer-events:none;filter:blur(80px);opacity:0.12;will-change:transform}
+
+    /* ===== CONIC GRADIENT ROTATING BORDER ===== */
+    @property --plan-angle{syntax:'<angle>';initial-value:0deg;inherits:false}
+    .plan-glow-border{position:relative;overflow:visible}
+    .plan-glow-border::before{content:'';position:absolute;inset:-1px;border-radius:inherit;background:conic-gradient(from var(--plan-angle,0deg),transparent 55%,var(--gold) 70%,var(--gold-light) 75%,var(--gold) 80%,transparent 95%);z-index:-1;animation:planBorderSpin 5s linear infinite;opacity:0;transition:opacity 0.5s}
+    .plan-glow-border:hover::before{opacity:1}
+    .plan-glow-border::after{content:'';position:absolute;inset:0;border-radius:inherit;background:var(--bg-3);z-index:-1}
+    @keyframes planBorderSpin{to{--plan-angle:360deg}}
+
+    /* ===== HERO CARD 3D ===== */
+    @keyframes shimmerMove {
+      0%,100% { transform: rotate(20deg) translateX(-200px); }
+      50% { transform: rotate(20deg) translateX(500px); }
+    }
+    @keyframes floatCard {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    .hero-3d-card { animation: floatCard 6s ease-in-out infinite; }
+    .hero-3d-card:hover { animation-play-state: paused; }
+
+    /* ===== RESPONSIVE ===== */
+    @media(max-width:640px){
+      .credit-card{width:260px;height:164px}
+      .plan-card{flex:0 0 320px}
+      .hero-3d-card{width:320px!important;height:202px!important}
+    }
+    @media(max-width:1024px){
+      .plans-horizontal{flex-direction:column;align-items:center;padding:0}
+      .plan-card{flex:0 0 auto;width:100%;max-width:420px}
+    }
+    /* ===== ACCESSIBILITY ===== */
+    @media(prefers-reduced-motion:reduce){
+      *,*::before,*::after{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important;scroll-behavior:auto!important}
+      .hero-3d-card{animation:none!important}
+      .cursor-dot,.cursor-ring,.cursor-glow{display:none!important}
+      body{cursor:auto}
+    }
+  </style>
+</head>
+
+<body class="grain">
+
+  <!-- ===== CINEMATIC PRELOADER ===== -->
+  <div id="loader">
+    <div class="loader-label">ETF Open Finance</div>
+    <div class="loader-counter" id="loaderCounter">0</div>
+    <div class="loader-bar" id="loaderBar" style="left:0;right:0;width:0%"></div>
+  </div>
+  <div class="loader-blinds" id="loaderBlinds">
+    <div class="loader-blind"></div><div class="loader-blind"></div><div class="loader-blind"></div><div class="loader-blind"></div><div class="loader-blind"></div>
+  </div>
+
+  <!-- ===== CUSTOM CURSOR ===== -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <!-- ===== SCROLL PROGRESS ===== -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- ============================================
+       NAVIGATION
+  ============================================ -->
+  <nav class="fixed top-0 left-0 w-full z-50" id="navbar">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-4 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3" aria-label="ETF Open Finance">
+        <svg viewBox="0 0 300 80" fill="none" xmlns="http://www.w3.org/2000/svg" style="height:32px;width:auto;">
+          <defs>
+            <linearGradient id="navGold" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#A68A3A"/><stop offset="50%" stop-color="#C9A84C"/><stop offset="100%" stop-color="#E0C872"/></linearGradient>
+            <linearGradient id="navWhite" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#D0CCC4"/></linearGradient>
+          </defs>
+          <rect x="8" y="12" width="10" height="56" rx="1" fill="url(#navWhite)"/>
+          <rect x="8" y="12" width="32" height="9" rx="1" fill="url(#navWhite)"/>
+          <rect x="8" y="35" width="24" height="9" rx="1" fill="url(#navGold)"/>
+          <rect x="8" y="59" width="32" height="9" rx="1" fill="url(#navWhite)"/>
+          <rect x="48" y="12" width="36" height="9" rx="1" fill="url(#navWhite)"/>
+          <rect x="61" y="12" width="10" height="56" rx="1" fill="url(#navWhite)"/>
+          <rect x="92" y="12" width="10" height="56" rx="1" fill="url(#navWhite)"/>
+          <rect x="92" y="12" width="32" height="9" rx="1" fill="url(#navWhite)"/>
+          <rect x="92" y="35" width="24" height="9" rx="1" fill="url(#navGold)"/>
+          <rect x="134" y="16" width="1.5" height="48" rx="0.75" fill="url(#navGold)" opacity="0.4"/>
+          <text x="146" y="42" font-family="DM Sans,sans-serif" font-size="13" font-weight="400" fill="#B0AAA0" letter-spacing="0.06em">Open Finance</text>
+        </svg>
+      </a>
+      <div class="hidden lg:flex items-center gap-8">
+        <a href="#problema" class="text-[0.8rem] font-medium hover:text-gold transition-colors tracking-wide" style="color:var(--text-2)">O Problema</a>
+        <a href="#metodo" class="text-[0.8rem] font-medium hover:text-gold transition-colors tracking-wide" style="color:var(--text-2)">Método</a>
+        <a href="#diagnostico" class="text-[0.8rem] font-medium hover:text-gold transition-colors tracking-wide" style="color:var(--text-2)">Diagnóstico</a>
+        <a href="#planos" class="text-[0.8rem] font-medium hover:text-gold transition-colors tracking-wide" style="color:var(--text-2)">Planos</a>
+        <a href="#produtos" class="text-[0.8rem] font-medium hover:text-gold transition-colors tracking-wide" style="color:var(--text-2)">Produtos</a>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="#planos" class="hidden sm:inline-flex btn-gold magnetic text-xs !py-3 !px-6">Iniciar Diagnóstico</a>
+        <button class="hamburger lg:hidden flex flex-col gap-[5px] p-2" id="hamburgerBtn"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+    <div class="mobile-menu lg:hidden px-5 pb-4" id="mobileMenu">
+      <div class="flex flex-col gap-3 pt-4 border-t" style="border-color:var(--border-subtle)">
+        <a href="#problema" class="text-sm py-2" style="color:var(--text-2)">O Problema</a>
+        <a href="#metodo" class="text-sm py-2" style="color:var(--text-2)">Método</a>
+        <a href="#diagnostico" class="text-sm py-2" style="color:var(--text-2)">Diagnóstico</a>
+        <a href="#planos" class="text-sm py-2" style="color:var(--text-2)">Planos</a>
+        <a href="#produtos" class="text-sm py-2" style="color:var(--text-2)">Produtos</a>
+        <a href="#planos" class="btn-gold text-xs !py-3 mt-2 text-center">Iniciar Diagnóstico</a>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- ============================================
+       HERO — 3D + KINETIC TYPOGRAPHY
+  ============================================ -->
+  <section class="relative min-h-screen flex items-center overflow-hidden" id="hero" style="background:var(--bg-0)">
+    <!-- Three.js 3D Canvas -->
+    <canvas id="hero-canvas"></canvas>
+    <!-- Parallax depth orbs -->
+    <div class="hero-orb" data-speed="-0.4" style="width:500px;height:500px;background:var(--gold);top:10%;left:-10%"></div>
+    <div class="hero-orb" data-speed="-0.2" style="width:350px;height:350px;background:#4A90D9;top:60%;right:-5%"></div>
+    <div class="hero-orb" data-speed="-0.6" style="width:200px;height:200px;background:var(--gold-light);top:30%;right:20%"></div>
+
+    <!-- Content -->
+    <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 pt-28 pb-20 w-full">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <div>
+          <div class="flex items-center gap-3 mb-8 hero-badge" style="opacity:0">
+            <div class="h-[1px] w-8 bg-gold/40"></div>
+            <span class="section-label">Fintech Especializada em Crédito</span>
+          </div>
+
+          <h1 class="font-heading text-[clamp(3rem,7.5vw,6rem)] leading-[0.9] tracking-[-0.02em] mb-6">
+            <span class="hero-line block overflow-hidden"><span class="hero-line-inner block heading-fade">Fintech de</span></span>
+            <span class="hero-line block overflow-hidden"><span class="hero-line-inner block gold-text">Soluções</span></span>
+            <span class="hero-line block overflow-hidden"><span class="hero-line-inner block heading-fade">Financeiras.</span></span>
+          </h1>
+
+          <p class="text-lg sm:text-xl leading-relaxed mb-10 max-w-lg hero-desc" style="color:var(--text-2);opacity:0">
+            Estruturação, reorganização e expansão estratégica de crédito para
+            performance no mercado financeiro ou fora dele.
+          </p>
+
+          <div class="flex flex-wrap gap-4 mb-12 hero-ctas" style="opacity:0">
+            <a href="#diagnostico" class="btn-gold magnetic">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              Fazer Diagnóstico
+            </a>
+            <a href="#metodo" class="btn-outline magnetic">
+              Conheça o Método
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
+            </a>
+          </div>
+
+          <div class="flex flex-wrap gap-3 hero-tags" style="opacity:0">
+            <span class="glass-card rounded-full px-4 py-2 text-xs font-medium" style="color:var(--text-2)">Assessoria</span>
+            <span class="glass-card rounded-full px-4 py-2 text-xs font-medium" style="color:var(--text-2)">Crédito</span>
+            <span class="glass-card rounded-full px-4 py-2 text-xs font-medium" style="color:var(--text-2)">Investimento</span>
+          </div>
+        </div>
+
+        <!-- Premium 3D Interactive Credit Card -->
+        <div class="flex justify-center lg:justify-end hero-card-wrap" style="opacity:0">
+          <div class="relative" style="perspective:1200px">
+            <div id="heroCard" class="hero-3d-card" style="width:400px;height:252px;border-radius:20px;position:relative;transform-style:preserve-3d;cursor:grab;will-change:transform;transition:transform 0.1s ease-out">
+              <!-- Card base -->
+              <div class="hero-card-face" style="position:absolute;inset:0;border-radius:20px;overflow:hidden;background:linear-gradient(145deg,#0c0c10 0%,#131318 30%,#0e0e14 60%,#0a0a0f 100%);box-shadow:0 30px 80px rgba(0,0,0,0.6),0 0 1px rgba(201,168,76,0.3),inset 0 1px 0 rgba(255,255,255,0.05)">
+                <!-- Gold border (animated) -->
+                <div style="position:absolute;inset:0;border-radius:20px;border:1px solid rgba(201,168,76,0.2);pointer-events:none;z-index:2"></div>
+                <!-- Holographic foil overlay -->
+                <div id="holoFoil" style="position:absolute;inset:0;border-radius:20px;opacity:0;pointer-events:none;z-index:3;mix-blend-mode:color-dodge;background:linear-gradient(var(--holo-angle,135deg),rgba(255,0,100,0.12),rgba(0,255,200,0.12),rgba(100,100,255,0.12),rgba(255,200,0,0.12),rgba(0,200,255,0.12));transition:opacity 0.4s"></div>
+                <!-- Moving light reflection -->
+                <div id="cardReflection" style="position:absolute;width:200%;height:200%;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,0.06) 0%,transparent 50%);pointer-events:none;z-index:4;transform:translate(-50%,-50%);left:50%;top:50%"></div>
+                <!-- Shimmer streak -->
+                <div id="cardShimmer" style="position:absolute;inset:0;border-radius:20px;overflow:hidden;pointer-events:none;z-index:5">
+                  <div style="position:absolute;width:60px;height:250%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.04),rgba(201,168,76,0.06),rgba(255,255,255,0.04),transparent);transform:rotate(20deg) translateX(-100px);animation:shimmerMove 4s ease-in-out infinite"></div>
+                </div>
+                <!-- Card content -->
+                <div style="position:relative;z-index:6;padding:28px 32px;height:100%;display:flex;flex-direction:column;justify-content:space-between">
+                  <!-- Top row -->
+                  <div class="flex items-start justify-between">
+                    <!-- Chip -->
+                    <div style="width:44px;height:34px;border-radius:8px;background:linear-gradient(145deg,#C9A84C,#E0C872,#C9A84C);position:relative;box-shadow:0 2px 8px rgba(201,168,76,0.2)">
+                      <div style="position:absolute;inset:5px;border-radius:4px;border:1px solid rgba(0,0,0,0.15);background:linear-gradient(145deg,rgba(255,255,255,0.15),transparent)"></div>
+                      <div style="position:absolute;top:50%;left:5px;right:5px;height:1px;background:rgba(0,0,0,0.12)"></div>
+                      <div style="position:absolute;left:50%;top:5px;bottom:5px;width:1px;background:rgba(0,0,0,0.12)"></div>
+                    </div>
+                    <!-- Contactless + Logo -->
+                    <div class="flex items-center gap-3">
+                      <!-- Contactless icon -->
+                      <svg viewBox="0 0 24 24" fill="none" style="width:20px;height:20px;opacity:0.4">
+                        <path d="M6.5 14.5a6.5 6.5 0 0 1 0-9.19" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+                        <path d="M10 12.5a3.5 3.5 0 0 1 0-5" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+                        <path d="M13.5 10.5a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0z" fill="#fff" opacity="0.5"/>
+                      </svg>
+                      <!-- ETF mini logo -->
+                      <svg viewBox="0 0 50 20" fill="none" style="height:14px;opacity:0.6">
+                        <rect x="0" y="0" width="4" height="20" rx="0.5" fill="#C9A84C"/>
+                        <rect x="0" y="0" width="14" height="3.5" rx="0.5" fill="#C9A84C"/>
+                        <rect x="0" y="8.25" width="10" height="3.5" rx="0.5" fill="#E0C872"/>
+                        <rect x="0" y="16.5" width="14" height="3.5" rx="0.5" fill="#C9A84C"/>
+                        <rect x="17" y="0" width="14" height="3.5" rx="0.5" fill="#C9A84C"/>
+                        <rect x="22" y="0" width="4" height="20" rx="0.5" fill="#C9A84C"/>
+                        <rect x="34" y="0" width="4" height="20" rx="0.5" fill="#C9A84C"/>
+                        <rect x="34" y="0" width="14" height="3.5" rx="0.5" fill="#C9A84C"/>
+                        <rect x="34" y="8.25" width="10" height="3.5" rx="0.5" fill="#E0C872"/>
+                      </svg>
+                    </div>
+                  </div>
+                  <!-- Card number -->
+                  <div style="font-family:'DM Sans',monospace;font-size:1.15rem;font-weight:300;letter-spacing:0.2em;color:rgba(255,255,255,0.55);padding:0 2px">
+                    <span style="opacity:0.3">****</span>&ensp;<span style="opacity:0.3">****</span>&ensp;<span style="opacity:0.3">****</span>&ensp;<span style="color:rgba(201,168,76,0.7)">2026</span>
+                  </div>
+                  <!-- Bottom row -->
+                  <div class="flex items-end justify-between">
+                    <div>
+                      <div style="font-size:0.55rem;letter-spacing:0.15em;color:rgba(255,255,255,0.25);margin-bottom:4px">CARDHOLDER</div>
+                      <div style="font-size:0.85rem;font-weight:500;letter-spacing:0.08em;color:rgba(255,255,255,0.7)">GABRIEL RUBIM</div>
+                    </div>
+                    <div class="text-right">
+                      <div style="font-family:'Instrument Serif',Georgia,serif;font-size:1.1rem;font-weight:400;letter-spacing:0.15em;background:linear-gradient(135deg,var(--gold-dark),var(--gold),var(--gold-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">BLACK</div>
+                      <div style="font-size:0.5rem;letter-spacing:0.2em;color:rgba(201,168,76,0.4);margin-top:2px">OPEN FINANCE</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- Gold edge glow (depth effect) -->
+              <div id="cardEdgeGlow" style="position:absolute;inset:-2px;border-radius:22px;background:linear-gradient(145deg,rgba(201,168,76,0.08),transparent 40%,transparent 60%,rgba(201,168,76,0.04));z-index:-1;filter:blur(1px);pointer-events:none"></div>
+            </div>
+            <!-- Floating particles around card -->
+            <canvas id="cardParticles" style="position:absolute;inset:-40px;z-index:-1;pointer-events:none"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-surface-0 to-transparent z-10"></div>
+  </section>
+
+
+  <!-- ===== TICKER ===== -->
+  <section class="py-8 overflow-hidden border-y skew-scroll" style="border-color:var(--border-subtle)">
+    <div class="ticker-track">
+      <div class="flex items-center gap-16 px-8">
+        <span class="text-sm font-semibold tracking-wider whitespace-nowrap opacity-30">SERASA</span>
+        <span class="text-sm font-semibold tracking-wider whitespace-nowrap opacity-30">SPC</span>
+        <span class="text-sm font-semibold tracking-wider whitespace-nowrap opacity-30">BOA VISTA</span>
+        <span class="text-sm font-semibold tracking-wider whitespace-nowrap opacity-30">BANCO CENTRAL</span>
+        <span class="text-sm font-semibold tracking-wider whitespace-nowrap opacity-30">SANTANDER SELECT</span>
+        <span class="text-sm font-semibold tracking-wider whitespace-nowrap opacity-30">SCR</span>
+        <span class="text-sm font-semibold tracking-wider whitespace-nowrap opacity-30">REGISTRATO</span>
+        <span class="text-sm font-semibold tracking-wider whitespace-nowrap opacity-30">ETF ESCOLA DE TRADERS</span>
+      </div>
+      <div class="flex items-center gap-16 px-8">
+        <span class="text-sm font-semibold tracking-wider whitespace-nowrap opacity-30">SERASA</span>
+        <span class="text-sm font-semibold tracking-wider whitespace-nowrap opacity-30">SPC</span>
+        <span class="text-sm font-semibold tracking-wider whitespace-nowrap opacity-30">BOA VISTA</span>
+        <span class="text-sm font-semibold tracking-wider whitespace-nowrap opacity-30">BANCO CENTRAL</span>
+        <span class="text-sm font-semibold tracking-wider whitespace-nowrap opacity-30">SANTANDER SELECT</span>
+        <span class="text-sm font-semibold tracking-wider whitespace-nowrap opacity-30">SCR</span>
+        <span class="text-sm font-semibold tracking-wider whitespace-nowrap opacity-30">REGISTRATO</span>
+        <span class="text-sm font-semibold tracking-wider whitespace-nowrap opacity-30">ETF ESCOLA DE TRADERS</span>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================
+       O PROBLEMA — with big number reveals
+  ============================================ -->
+  <section class="relative py-28 sm:py-36 overflow-hidden clip-reveal" id="problema">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="max-w-3xl mb-20 reveal">
+        <span class="section-label mb-4 inline-block">O Problema</span>
+        <h2 class="font-heading text-[clamp(2.4rem,5.5vw,4.2rem)] leading-[1] tracking-[-0.01em] mb-4">
+          <span class="heading-fade">A dor estrutural</span><br>
+          <span class="gold-text">do trader.</span>
+        </h2>
+        <div class="h-[2px] w-16 bg-gradient-to-r from-gold to-gold-light mb-6"></div>
+        <p class="text-lg" style="color:var(--text-2)">O obstáculo não é sempre o gráfico, a estratégia ou a mentalidade.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="relative reveal">
+          <div class="big-num absolute -top-6 -left-2 select-none depth-1">01</div>
+          <div class="glass-card rounded-2xl p-8 relative z-10 tilt-card" style="border-left:3px solid var(--gold)">
+            <div class="shine"></div>
+            <h3 class="font-heading text-2xl mb-6 text-white">Acesso negado</h3>
+            <div class="space-y-3">
+              <div class="flex items-center gap-3 p-3 rounded-lg" style="background:rgba(255,255,255,0.03)"><div class="gold-dot"></div><span class="text-sm" style="color:var(--text-2)">Sem crédito disponível</span></div>
+              <div class="flex items-center gap-3 p-3 rounded-lg" style="background:rgba(255,255,255,0.03)"><div class="gold-dot"></div><span class="text-sm" style="color:var(--text-2)">CPF com restrições</span></div>
+              <div class="flex items-center gap-3 p-3 rounded-lg" style="background:rgba(255,255,255,0.03)"><div class="gold-dot"></div><span class="text-sm" style="color:var(--text-2)">Score inadequado</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="relative reveal">
+          <div class="big-num absolute -top-6 -left-2 select-none depth-1">02</div>
+          <div class="glass-card rounded-2xl p-8 relative z-10 tilt-card" style="border-left:3px solid var(--gold)">
+            <div class="shine"></div>
+            <h3 class="font-heading text-2xl mb-6 text-white">Capital inexistente</h3>
+            <div class="space-y-3">
+              <div class="flex items-center gap-3 p-3 rounded-lg" style="background:rgba(255,255,255,0.03)"><div class="gold-dot"></div><span class="text-sm" style="color:var(--text-2)">Sem capital de giro</span></div>
+              <div class="flex items-center gap-3 p-3 rounded-lg" style="background:rgba(255,255,255,0.03)"><div class="gold-dot"></div><span class="text-sm" style="color:var(--text-2)">Financiamentos bloqueados</span></div>
+              <div class="flex items-center gap-3 p-3 rounded-lg" style="background:rgba(255,255,255,0.03)"><div class="gold-dot"></div><span class="text-sm" style="color:var(--text-2)">Crescimento travado</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="relative reveal">
+          <div class="big-num absolute -top-6 -left-2 select-none depth-1">03</div>
+          <div class="glass-card rounded-2xl p-8 relative z-10 tilt-card" style="border-left:3px solid var(--gold)">
+            <div class="shine"></div>
+            <h3 class="font-heading text-2xl mb-6 text-white">Ciclo sem saída</h3>
+            <div class="space-y-3">
+              <div class="flex items-center gap-3 p-3 rounded-lg" style="background:rgba(255,255,255,0.03)"><div class="gold-dot"></div><span class="text-sm" style="color:var(--text-2)">Sem crédito → sem capital</span></div>
+              <div class="flex items-center gap-3 p-3 rounded-lg" style="background:rgba(255,255,255,0.03)"><div class="gold-dot"></div><span class="text-sm" style="color:var(--text-2)">Sem capital → sem escala</span></div>
+              <div class="flex items-center gap-3 p-3 rounded-lg" style="background:rgba(255,255,255,0.03)"><div class="gold-dot"></div><span class="text-sm" style="color:var(--text-2)">Sem escala → estagnação</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ============================================
+       A ORIGEM — cinematic text reveal
+  ============================================ -->
+  <section class="relative py-28 sm:py-36" id="origem">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="grid lg:grid-cols-2 gap-16 items-start">
+        <div class="reveal">
+          <span class="section-label mb-4 inline-block">A Origem</span>
+          <h2 class="font-heading text-[clamp(2.2rem,5.5vw,3.8rem)] leading-[1.02] tracking-[-0.01em] mb-4">
+            <span class="heading-fade">Nascida dentro</span><br><span class="gold-text">do ecossistema ETF.</span>
+          </h2>
+          <div class="h-[2px] w-16 bg-gradient-to-r from-gold to-gold-light mb-8"></div>
+          <div class="space-y-5 text-base leading-relaxed" style="color:var(--text-2)">
+            <p>Após uma análise estrutural do mercado trader, que ultrapassa o âmbito operacional, percebemos uma lacuna que impacta diretamente a evolução de muitos profissionais.</p>
+            <p>No acompanhamento cotidiano dos alunos, ficou evidente que performance, por si só, não sustenta crescimento. É necessário base financeira sólida, organização estratégica e acesso estruturado a crédito para operar, crescer e escalar com consistência.</p>
+            <p>Foi a partir dessa constatação que nasceu a ETF Open Finance, da convergência entre a expertise do empresário, CEO e fundador da ETF, <strong class="text-white font-semibold">Gabriel Rubim</strong> no mercado trader e os mais de 10 anos de experiência do empresário e CEO da ETF Open Finance <strong class="text-white font-semibold">Davi Medeiros</strong> no mercado de crédito.</p>
+          </div>
+        </div>
+        <div class="reveal">
+          <div class="space-y-0">
+            <div class="flex items-center gap-6 p-6 border-b origin-step" style="border-color:var(--border-subtle)"><span class="step-num">01</span><span class="font-heading text-xl text-white">ETF Escola de Traders</span></div>
+            <div class="flex items-center gap-6 p-6 border-b origin-step" style="border-color:var(--border-subtle)"><span class="step-num">02</span><span class="font-heading text-xl text-white">Dor identificada no mercado</span></div>
+            <div class="flex items-center gap-6 p-6 border-b origin-step" style="border-color:var(--border-subtle)"><span class="step-num">03</span><span class="font-heading text-xl text-white">Estrutura financeira criada</span></div>
+            <div class="flex items-center gap-6 p-6 origin-step"><span class="step-num">04</span><span class="font-heading text-xl text-white">ETF Open Finance</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ============================================
+       O QUE É — BENTO GRID
+  ============================================ -->
+  <section class="relative py-28 sm:py-36" id="oque">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="max-w-3xl mb-16 reveal">
+        <span class="section-label mb-4 inline-block">O Que É</span>
+        <h2 class="font-heading text-[clamp(2.2rem,5.5vw,3.8rem)] leading-[1.02] tracking-[-0.01em] mb-4">
+          <span class="heading-fade">O braço financeiro</span><br><span class="gold-text">estratégico do</span><br><span class="heading-fade">ecossistema ETF.</span>
+        </h2>
+        <div class="h-[2px] w-16 bg-gradient-to-r from-gold to-gold-light mb-6"></div>
+        <p class="text-lg italic" style="color:var(--text-2)">A ETF Open Finance nasce para preencher essa lacuna:</p>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="glass-card rounded-2xl p-7 reveal tilt-card group"><div class="shine"></div><span class="step-num text-3xl mb-4 block">01</span><h3 class="font-heading text-xl text-white mb-2 group-hover:text-gold transition-colors">Diagnóstico financeiro completo</h3><p class="text-sm" style="color:var(--text-3)">Varredura completa do perfil financeiro com análise detalhada</p></div>
+        <div class="glass-card rounded-2xl p-7 reveal tilt-card group"><div class="shine"></div><span class="step-num text-3xl mb-4 block">02</span><h3 class="font-heading text-xl text-white mb-2 group-hover:text-gold transition-colors">Reestruturação de crédito</h3><p class="text-sm" style="color:var(--text-3)">Regularização de pendências e evolução do score</p></div>
+        <div class="glass-card rounded-2xl p-7 reveal tilt-card group"><div class="shine"></div><span class="step-num text-3xl mb-4 block">03</span><h3 class="font-heading text-xl text-white mb-2 group-hover:text-gold transition-colors">Organização financeira</h3><p class="text-sm" style="color:var(--text-3)">Estratégia personalizada para organizar sua base financeira</p></div>
+        <div class="glass-card rounded-2xl p-7 reveal tilt-card group"><div class="shine"></div><span class="step-num text-3xl mb-4 block">04</span><h3 class="font-heading text-xl text-white mb-2 group-hover:text-gold transition-colors">Atuação jurídica estratégica</h3><p class="text-sm" style="color:var(--text-3)">Suporte legal especializado para remoção de restrições</p></div>
+        <div class="glass-card rounded-2xl p-7 reveal tilt-card group"><div class="shine"></div><span class="step-num text-3xl mb-4 block">05</span><h3 class="font-heading text-xl text-white mb-2 group-hover:text-gold transition-colors">Evolução de rating</h3><p class="text-sm" style="color:var(--text-3)">Construção progressiva do seu perfil bancário</p></div>
+        <div class="glass-card rounded-2xl p-7 reveal tilt-card group"><div class="shine"></div><span class="step-num text-3xl mb-4 block">06</span><h3 class="font-heading text-xl text-white mb-2 group-hover:text-gold transition-colors">Acesso ao crédito</h3><p class="text-sm" style="color:var(--text-3)">Liberação de limites e acesso a produtos financeiros</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ============================================
+       O MÉTODO — 3 steps cinematic
+  ============================================ -->
+  <section class="relative py-28 sm:py-36 overflow-hidden" id="metodo">
+    <!-- Background decorative number -->
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 font-heading text-[20rem] sm:text-[30rem] opacity-[0.015] pointer-events-none select-none" style="color:var(--gold)">III</div>
+
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-20 reveal">
+        <span class="section-label mb-4 inline-block">O Método</span>
+        <h2 class="font-heading text-[clamp(2.4rem,5.5vw,4.2rem)] leading-[1] tracking-[-0.01em] mb-4">
+          <span class="heading-fade">Três etapas.</span><br><span class="gold-text">Um sistema.</span>
+        </h2>
+        <div class="h-[2px] w-16 bg-gradient-to-r from-gold to-gold-light mx-auto mb-6"></div>
+        <p class="text-base leading-relaxed" style="color:var(--text-2)">Método estruturado para transformar a base financeira e abrir caminho para o crescimento real.</p>
+      </div>
+
+      <!-- 3 Steps - Vertical timeline layout -->
+      <div class="relative max-w-4xl mx-auto">
+        <!-- Connecting line -->
+        <div class="absolute left-[39px] md:left-1/2 top-0 bottom-0 w-[1px] md:-translate-x-[0.5px]" style="background:linear-gradient(180deg,transparent 0%,var(--gold) 10%,var(--gold) 90%,transparent 100%);opacity:0.15"></div>
+
+        <!-- STEP 01 — Diagnóstico -->
+        <div class="relative grid md:grid-cols-2 gap-6 md:gap-16 mb-16 method-card">
+          <!-- Left: Number + Title -->
+          <div class="flex gap-6 md:justify-end md:text-right">
+            <div class="relative flex-shrink-0 md:hidden">
+              <div class="w-[18px] h-[18px] rounded-full border-2 mt-2" style="border-color:var(--gold);background:var(--bg-0)"></div>
+              <div class="absolute top-[7px] left-[7px] w-1 h-1 rounded-full bg-gold"></div>
+            </div>
+            <div>
+              <span class="section-label text-[0.6rem] mb-2 inline-block" style="letter-spacing:0.4em">ETAPA 01</span>
+              <h3 class="font-heading text-[2.2rem] sm:text-[2.8rem] leading-[0.95] tracking-[-0.01em] text-white mb-3">Diagnóstico</h3>
+              <p class="text-sm leading-relaxed max-w-sm md:ml-auto" style="color:var(--text-2)">Varredura completa do perfil financeiro. Identificação de restrições, análise de rating e mapeamento de potencial de crédito.</p>
+            </div>
+          </div>
+          <!-- Center dot (desktop) -->
+          <div class="hidden md:flex absolute left-1/2 top-8 -translate-x-1/2 items-center justify-center">
+            <div class="w-5 h-5 rounded-full border-2" style="border-color:var(--gold);background:var(--bg-0)"></div>
+            <div class="absolute w-2 h-2 rounded-full bg-gold"></div>
+          </div>
+          <!-- Right: Details -->
+          <div class="pl-12 md:pl-0">
+            <div class="glass-card rounded-xl p-6" style="border:1px solid rgba(201,168,76,0.1)">
+              <div class="flex items-center gap-3 mb-4">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="color:var(--gold)"><path d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"/></svg>
+                <span class="text-xs font-medium tracking-wider uppercase" style="color:var(--gold)">O que inclui</span>
+              </div>
+              <ul class="space-y-2.5">
+                <li class="flex items-start gap-2.5 text-sm" style="color:var(--text-2)"><span class="w-1 h-1 rounded-full bg-gold mt-2 flex-shrink-0"></span>Varredura de CPF nos últimos 5 anos</li>
+                <li class="flex items-start gap-2.5 text-sm" style="color:var(--text-2)"><span class="w-1 h-1 rounded-full bg-gold mt-2 flex-shrink-0"></span>Análise: Serasa, SPC, Boa Vista, Banco Central (SCR)</li>
+                <li class="flex items-start gap-2.5 text-sm" style="color:var(--text-2)"><span class="w-1 h-1 rounded-full bg-gold mt-2 flex-shrink-0"></span>Identificação de restrições e vencidos</li>
+                <li class="flex items-start gap-2.5 text-sm" style="color:var(--text-2)"><span class="w-1 h-1 rounded-full bg-gold mt-2 flex-shrink-0"></span>Análise de score e avaliação de rating</li>
+                <li class="flex items-start gap-2.5 text-sm" style="color:var(--text-2)"><span class="w-1 h-1 rounded-full bg-gold mt-2 flex-shrink-0"></span>Mapeamento de potencial de crédito</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 02 — Reestruturação -->
+        <div class="relative grid md:grid-cols-2 gap-6 md:gap-16 mb-16 method-card">
+          <!-- Left: Details (swapped on desktop) -->
+          <div class="order-1 md:order-1 pl-12 md:pl-0 md:flex md:justify-end">
+            <div class="glass-card rounded-xl p-6 md:max-w-sm" style="border:1px solid rgba(201,168,76,0.1)">
+              <div class="flex items-center gap-3 mb-4">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="color:var(--gold)"><path d="M4 4v5h5M20 20v-5h-5"/><path d="M20.49 9A9 9 0 005.64 5.64L4 4m16 16l-1.64-1.64A9 9 0 019 20.49"/></svg>
+                <span class="text-xs font-medium tracking-wider uppercase" style="color:var(--gold)">O que fazemos</span>
+              </div>
+              <ul class="space-y-2.5">
+                <li class="flex items-start gap-2.5 text-sm" style="color:var(--text-2)"><span class="w-1 h-1 rounded-full bg-gold mt-2 flex-shrink-0"></span>Regularização de pendências financeiras</li>
+                <li class="flex items-start gap-2.5 text-sm" style="color:var(--text-2)"><span class="w-1 h-1 rounded-full bg-gold mt-2 flex-shrink-0"></span>Evolução progressiva do score</li>
+                <li class="flex items-start gap-2.5 text-sm" style="color:var(--text-2)"><span class="w-1 h-1 rounded-full bg-gold mt-2 flex-shrink-0"></span>Atuação jurídica estratégica</li>
+                <li class="flex items-start gap-2.5 text-sm" style="color:var(--text-2)"><span class="w-1 h-1 rounded-full bg-gold mt-2 flex-shrink-0"></span>Organização financeira personalizada</li>
+                <li class="flex items-start gap-2.5 text-sm" style="color:var(--text-2)"><span class="w-1 h-1 rounded-full bg-gold mt-2 flex-shrink-0"></span>Construção de perfil bancário sólido</li>
+              </ul>
+            </div>
+          </div>
+          <!-- Center dot (desktop) -->
+          <div class="hidden md:flex absolute left-1/2 top-8 -translate-x-1/2 items-center justify-center">
+            <div class="w-5 h-5 rounded-full border-2" style="border-color:var(--gold);background:var(--bg-0)"></div>
+            <div class="absolute w-2 h-2 rounded-full bg-gold"></div>
+          </div>
+          <!-- Right: Number + Title -->
+          <div class="order-0 md:order-2 flex gap-6">
+            <div class="relative flex-shrink-0 md:hidden">
+              <div class="w-[18px] h-[18px] rounded-full border-2 mt-2" style="border-color:var(--gold);background:var(--bg-0)"></div>
+              <div class="absolute top-[7px] left-[7px] w-1 h-1 rounded-full bg-gold"></div>
+            </div>
+            <div>
+              <span class="section-label text-[0.6rem] mb-2 inline-block" style="letter-spacing:0.4em">ETAPA 02</span>
+              <h3 class="font-heading text-[2.2rem] sm:text-[2.8rem] leading-[0.95] tracking-[-0.01em] text-white mb-3">Reestruturação</h3>
+              <p class="text-sm leading-relaxed max-w-sm" style="color:var(--text-2)">Regularização de pendências, evolução de score, atuação jurídica e estratégia financeira personalizada.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 03 — Acesso ao Crédito -->
+        <div class="relative grid md:grid-cols-2 gap-6 md:gap-16 method-card">
+          <!-- Left: Number + Title -->
+          <div class="flex gap-6 md:justify-end md:text-right">
+            <div class="relative flex-shrink-0 md:hidden">
+              <div class="w-[18px] h-[18px] rounded-full border-2 mt-2" style="border-color:var(--gold);background:var(--bg-0)"></div>
+              <div class="absolute top-[7px] left-[7px] w-1 h-1 rounded-full bg-gold"></div>
+            </div>
+            <div>
+              <span class="section-label text-[0.6rem] mb-2 inline-block" style="letter-spacing:0.4em">ETAPA 03</span>
+              <h3 class="font-heading text-[2.2rem] sm:text-[2.8rem] leading-[0.95] tracking-[-0.01em] text-white mb-3">Acesso ao Crédito</h3>
+              <p class="text-sm leading-relaxed max-w-sm md:ml-auto" style="color:var(--text-2)">Liberação de limites, acesso a produtos financeiros e posicionamento para escala dentro do ecossistema.</p>
+            </div>
+          </div>
+          <!-- Center dot (desktop) -->
+          <div class="hidden md:flex absolute left-1/2 top-8 -translate-x-1/2 items-center justify-center">
+            <div class="w-5 h-5 rounded-full border-2" style="border-color:var(--gold);background:var(--bg-0)"></div>
+            <div class="absolute w-2 h-2 rounded-full bg-gold"></div>
+          </div>
+          <!-- Right: Details -->
+          <div class="pl-12 md:pl-0">
+            <div class="glass-card rounded-xl p-6" style="border:1px solid rgba(201,168,76,0.1)">
+              <div class="flex items-center gap-3 mb-4">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" style="color:var(--gold)"><path d="M12 2v4m0 12v4m-7.07-3.93l2.83-2.83m8.48-8.48l2.83-2.83M2 12h4m12 0h4m-3.93 7.07l-2.83-2.83M7.76 7.76L4.93 4.93"/></svg>
+                <span class="text-xs font-medium tracking-wider uppercase" style="color:var(--gold)">O que você ganha</span>
+              </div>
+              <ul class="space-y-2.5">
+                <li class="flex items-start gap-2.5 text-sm" style="color:var(--text-2)"><span class="w-1 h-1 rounded-full bg-gold mt-2 flex-shrink-0"></span>Liberação de limites bancários</li>
+                <li class="flex items-start gap-2.5 text-sm" style="color:var(--text-2)"><span class="w-1 h-1 rounded-full bg-gold mt-2 flex-shrink-0"></span>Acesso a produtos financeiros exclusivos</li>
+                <li class="flex items-start gap-2.5 text-sm" style="color:var(--text-2)"><span class="w-1 h-1 rounded-full bg-gold mt-2 flex-shrink-0"></span>Posicionamento para escala no ecossistema</li>
+                <li class="flex items-start gap-2.5 text-sm" style="color:var(--text-2)"><span class="w-1 h-1 rounded-full bg-gold mt-2 flex-shrink-0"></span>Cartões de crédito premium (Platinum, Gold, Black)</li>
+                <li class="flex items-start gap-2.5 text-sm" style="color:var(--text-2)"><span class="w-1 h-1 rounded-full bg-gold mt-2 flex-shrink-0"></span>Capital para performance no mercado financeiro</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ===== METRICS ===== -->
+  <section class="py-24">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 reveal">
+        <div class="text-center"><div class="font-heading text-6xl sm:text-7xl text-white counter mb-2" data-target="10" data-suffix="+">0</div><div class="text-xs uppercase tracking-wider font-medium" style="color:var(--text-3)">Anos de experiência<br>em crédito</div></div>
+        <div class="text-center"><div class="font-heading text-6xl sm:text-7xl gold-text counter mb-2" data-target="5">0</div><div class="text-xs uppercase tracking-wider font-medium" style="color:var(--text-3)">Bureaus de crédito<br>analisados</div></div>
+        <div class="text-center"><div class="font-heading text-6xl sm:text-7xl text-white counter mb-2" data-target="3">0</div><div class="text-xs uppercase tracking-wider font-medium" style="color:var(--text-3)">Planos<br>estratégicos</div></div>
+        <div class="text-center"><div class="font-heading text-6xl sm:text-7xl gold-text counter mb-2" data-target="15" data-suffix="+">0</div><div class="text-xs uppercase tracking-wider font-medium" style="color:var(--text-3)">Produtos de<br>crédito disponíveis</div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ============================================
+       DIAGNÓSTICO FINANCEIRO
+  ============================================ -->
+  <section class="relative py-28 sm:py-36 clip-reveal" id="diagnostico">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <div class="reveal">
+          <span class="section-label mb-4 inline-block">Etapa 01</span>
+          <h2 class="font-heading text-[clamp(2.2rem,5.5vw,3.8rem)] leading-[1.02] tracking-[-0.01em] mb-4">
+            <span class="heading-fade">Diagnóstico</span><br><span class="gold-text">Financeiro.</span>
+          </h2>
+          <div class="h-[2px] w-16 bg-gradient-to-r from-gold to-gold-light mb-6"></div>
+          <p class="text-base italic mb-10" style="color:var(--text-2)">Não é consulta simples. É diagnóstico estratégico completo.</p>
+          <div class="mb-3"><span class="section-label">O que está incluso</span></div>
+          <div class="space-y-3">
+            <div class="flex items-center gap-4 p-4 rounded-xl glass-card"><div class="gold-dot"></div><span class="text-sm" style="color:var(--text-2)">Varredura de CPF nos últimos 5 anos</span></div>
+            <div class="flex items-center gap-4 p-4 rounded-xl glass-card"><div class="gold-dot"></div><span class="text-sm" style="color:var(--text-2)">Análise: Serasa · SPC · Boa Vista · Banco Central (SCR)</span></div>
+            <div class="flex items-center gap-4 p-4 rounded-xl glass-card"><div class="gold-dot"></div><span class="text-sm" style="color:var(--text-2)">Identificação de restrições e mapeamento de vencidos</span></div>
+            <div class="flex items-center gap-4 p-4 rounded-xl glass-card"><div class="gold-dot"></div><span class="text-sm" style="color:var(--text-2)">Análise de score e avaliação de rating</span></div>
+            <div class="flex items-center gap-4 p-4 rounded-xl glass-card"><div class="gold-dot"></div><span class="text-sm" style="color:var(--text-2)">Mapeamento de potencial de crédito</span></div>
+          </div>
+        </div>
+        <div class="flex justify-center lg:justify-end reveal">
+          <div class="text-center">
+            <div class="glass-gold rounded-2xl p-10 mb-6 glow-border">
+              <span class="text-sm font-medium tracking-wider uppercase" style="color:var(--text-2)">Investimento:</span>
+              <div class="mt-4 mb-2"><span class="font-heading text-7xl sm:text-8xl gold-text" style="letter-spacing:-0.03em">R$ 297</span><span class="text-3xl gold-text font-heading">,00</span></div>
+            </div>
+            <div class="glass-card rounded-xl p-5 max-w-sm">
+              <p class="text-sm gold-text font-semibold">100% abatido na contratação</p>
+              <p class="text-sm" style="color:var(--text-2)">de qualquer plano de assessoria.</p>
+            </div>
+            <a href="#planos" class="btn-gold magnetic mt-8 inline-flex">Agendar Diagnóstico <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14m-7-7l7 7-7 7"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ============================================
+       PLANOS — Horizontal scroll on desktop
+  ============================================ -->
+  <section class="relative py-28 sm:py-36" id="planos">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-20 reveal">
+        <span class="section-label mb-4 inline-block">Comparativo de Planos</span>
+        <h2 class="font-heading text-[clamp(2.4rem,5.5vw,4.2rem)] leading-[1] tracking-[-0.01em] mb-4">
+          <span class="heading-fade">Escolha o plano</span><br><span class="gold-text">ideal para você.</span>
+        </h2>
+        <div class="h-[2px] w-16 bg-gradient-to-r from-gold to-gold-light mx-auto"></div>
+      </div>
+
+      <div class="grid lg:grid-cols-3 gap-6 items-start">
+        <!-- ESSENCIAL -->
+        <div class="glass-card rounded-2xl overflow-hidden reveal plan-card plan-glow-border">
+          <div class="p-8 pb-4">
+            <span class="section-label mb-2 inline-block">Plano 01 · Essencial</span>
+            <h3 class="font-heading text-4xl text-white mb-4">Essencial.</h3>
+            <div class="flex items-baseline gap-2 mb-1"><span class="font-heading text-4xl gold-text" style="letter-spacing:-0.02em">R$ 3.797</span><span class="text-sm" style="color:var(--text-3)">,00</span></div>
+            <span class="text-sm font-medium" style="color:var(--text-3)">3 meses</span>
+          </div>
+          <div class="flex justify-center py-4">
+            <div class="credit-card card-platinum tilt-card" style="width:220px;height:138px;font-size:0.7rem"><div class="card-shine"></div><div class="p-3.5 h-full flex flex-col justify-between relative z-10"><div class="flex justify-between items-start"><div class="card-chip" style="width:24px;height:18px;border-radius:4px"></div></div><div class="flex justify-between items-end"><div><div class="text-sm font-black tracking-widest text-white" style="font-family:'DM Sans'">ETF</div><div class="text-[0.55rem] tracking-wider gold-text">Open Finance</div></div><span class="text-[0.6rem] font-bold tracking-widest text-white/70">PLATINUM</span></div></div></div>
+          </div>
+          <div class="p-8 pt-2">
+            <div class="space-y-2 mb-5">
+              <div class="flex items-center gap-3"><div class="gold-dot" style="width:5px;height:5px"></div><span class="text-xs" style="color:var(--text-2)">3 meses de assessoria · 2 calls/mês</span></div>
+              <div class="flex items-center gap-3"><div class="gold-dot" style="width:5px;height:5px"></div><span class="text-xs" style="color:var(--text-2)">Consultoria financeira personalizada</span></div>
+              <div class="flex items-center gap-3"><div class="gold-dot" style="width:5px;height:5px"></div><span class="text-xs" style="color:var(--text-2)">Regularização de pendências</span></div>
+              <div class="flex items-center gap-3"><div class="gold-dot" style="width:5px;height:5px"></div><span class="text-xs" style="color:var(--text-2)">Estratégia de evolução de rating</span></div>
+              <div class="flex items-center gap-3"><div class="gold-dot" style="width:5px;height:5px"></div><span class="text-xs gold-text font-medium">Bônus: Limite adicional R$ 500</span></div>
+            </div>
+            <div class="text-center p-4 rounded-xl mb-5" style="background:rgba(201,168,76,0.05);border:1px solid var(--border-gold)">
+              <span class="text-xs uppercase tracking-wider font-medium" style="color:var(--text-3)">Limite disponível</span>
+              <div class="font-heading text-3xl text-white mt-1">R$ 1.898,50</div>
+            </div>
+            <a href="#" class="btn-outline w-full text-center text-xs">Escolher Essencial</a>
+          </div>
+        </div>
+
+        <!-- ESTRATÉGICO -->
+        <div class="glass-gold rounded-2xl overflow-hidden reveal plan-card plan-glow-border plan-highlight relative" style="border:1px solid var(--border-gold)">
+          <div class="p-8 pb-4">
+            <span class="section-label mb-2 inline-block">Plano 02 · Estratégico</span>
+            <h3 class="font-heading text-4xl text-white mb-4">Estratégico.</h3>
+            <div class="flex items-baseline gap-2 mb-1"><span class="font-heading text-4xl gold-text" style="letter-spacing:-0.02em">R$ 6.297</span><span class="text-sm" style="color:var(--text-3)">,00</span></div>
+            <span class="text-sm font-medium" style="color:var(--text-3)">6 meses</span>
+          </div>
+          <div class="flex justify-center py-4">
+            <div class="credit-card card-gold tilt-card" style="width:220px;height:138px;font-size:0.7rem"><div class="card-shine"></div><div class="p-3.5 h-full flex flex-col justify-between relative z-10"><div class="flex justify-between items-start"><div class="card-chip" style="width:24px;height:18px;border-radius:4px"></div></div><div class="flex justify-between items-end"><div><div class="text-sm font-black tracking-widest text-white" style="font-family:'DM Sans'">ETF</div><div class="text-[0.55rem] tracking-wider" style="color:var(--gold-light)">Open Finance</div></div><span class="text-[0.6rem] font-bold tracking-widest text-white/80">GOLD</span></div></div></div>
+          </div>
+          <div class="p-8 pt-2">
+            <div class="space-y-2 mb-5">
+              <div class="flex items-center gap-3"><div class="gold-dot" style="width:5px;height:5px"></div><span class="text-xs" style="color:var(--text-2)">6 meses de assessoria · 2 calls/mês</span></div>
+              <div class="flex items-center gap-3"><div class="gold-dot" style="width:5px;height:5px"></div><span class="text-xs" style="color:var(--text-2)">Consultoria financeira personalizada</span></div>
+              <div class="flex items-center gap-3"><div class="gold-dot" style="width:5px;height:5px"></div><span class="text-xs" style="color:var(--text-2)">Regularização + evolução de rating</span></div>
+              <div class="flex items-center gap-3"><div class="gold-dot" style="width:5px;height:5px"></div><span class="text-xs" style="color:var(--text-2)">Atuação em SCR / Registrato</span></div>
+              <div class="flex items-center gap-3"><div class="gold-dot" style="width:5px;height:5px"></div><span class="text-xs" style="color:var(--text-2)">Conta Select Santander</span></div>
+              <div class="flex items-center gap-3"><div class="gold-dot" style="width:5px;height:5px"></div><span class="text-xs gold-text font-medium">Bônus: Limite adicional R$ 500</span></div>
+            </div>
+            <div class="text-center p-4 rounded-xl mb-5" style="background:rgba(201,168,76,0.08);border:1px solid var(--border-gold)">
+              <span class="text-xs uppercase tracking-wider font-medium" style="color:var(--text-3)">Limite disponível</span>
+              <div class="font-heading text-3xl gold-text mt-1">R$ 3.148,50</div>
+            </div>
+            <a href="#" class="btn-gold w-full text-center text-xs">Escolher Estratégico</a>
+          </div>
+        </div>
+
+        <!-- BLACK -->
+        <div class="glass-card rounded-2xl overflow-hidden reveal plan-card plan-glow-border">
+          <div class="p-8 pb-4">
+            <span class="section-label mb-2 inline-block">Plano 03 · Black</span>
+            <h3 class="font-heading text-4xl text-white mb-4">Black.</h3>
+            <div class="flex items-baseline gap-2 mb-1"><span class="font-heading text-4xl gold-text" style="letter-spacing:-0.02em">R$ 12.297</span><span class="text-sm" style="color:var(--text-3)">,00</span></div>
+            <span class="text-sm font-medium" style="color:var(--text-3)">12 meses</span>
+          </div>
+          <div class="flex justify-center py-4">
+            <div class="credit-card card-black tilt-card" style="width:220px;height:138px;font-size:0.7rem"><div class="card-shine"></div><div class="p-3.5 h-full flex flex-col justify-between relative z-10"><div class="flex justify-between items-start"><div class="card-chip" style="width:24px;height:18px;border-radius:4px"></div></div><div class="flex justify-between items-end"><div><div class="text-sm font-black tracking-widest text-white" style="font-family:'DM Sans'">ETF</div><div class="text-[0.55rem] tracking-wider gold-text">Open Finance</div></div><span class="text-[0.6rem] font-bold tracking-widest text-white/60">BLACK</span></div></div></div>
+          </div>
+          <div class="p-8 pt-2">
+            <div class="space-y-2 mb-5">
+              <div class="flex items-center gap-3"><div class="gold-dot" style="width:5px;height:5px"></div><span class="text-xs" style="color:var(--text-2)">12 meses de assessoria · 2 calls/mês</span></div>
+              <div class="flex items-center gap-3"><div class="gold-dot" style="width:5px;height:5px"></div><span class="text-xs" style="color:var(--text-2)">Consultoria financeira personalizada</span></div>
+              <div class="flex items-center gap-3"><div class="gold-dot" style="width:5px;height:5px"></div><span class="text-xs" style="color:var(--text-2)">Regularização completa + SCR / Registrato</span></div>
+              <div class="flex items-center gap-3"><div class="gold-dot" style="width:5px;height:5px"></div><span class="text-xs" style="color:var(--text-2)">Evolução de rating + Conta Select Santander</span></div>
+              <div class="flex items-center gap-3"><div class="gold-dot" style="width:5px;height:5px"></div><span class="text-xs" style="color:var(--text-2)">Acompanhamento contábil exclusivo</span></div>
+              <div class="flex items-center gap-3"><div class="gold-dot" style="width:5px;height:5px"></div><span class="text-xs gold-text font-medium">Bônus: Limite adicional R$ 1.000</span></div>
+            </div>
+            <div class="text-center p-4 rounded-xl mb-5" style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08)">
+              <span class="text-xs uppercase tracking-wider font-medium" style="color:var(--text-3)">Limite disponível</span>
+              <div class="font-heading text-3xl text-white mt-1">R$ 6.148,50</div>
+            </div>
+            <a href="#" class="btn-outline w-full text-center text-xs">Escolher Black</a>
+          </div>
+        </div>
+      </div>
+      <p class="text-center text-sm mt-8 italic" style="color:var(--text-3)">O limite poderá ser ampliado gradativamente conforme o plano escolhido e evolução do relacionamento.</p>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ============================================
+       TRANSPARÊNCIA
+  ============================================ -->
+  <section class="relative py-28 sm:py-36" id="transparencia">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="grid lg:grid-cols-2 gap-16">
+        <div class="reveal">
+          <span class="section-label mb-4 inline-block">Importante Entender</span>
+          <h2 class="font-heading text-[clamp(2.2rem,5.5vw,3.8rem)] leading-[1.02] tracking-[-0.01em] mb-4"><span class="heading-fade">A assessoria</span><br><span class="gold-text">não é atalho.</span></h2>
+          <div class="h-[2px] w-16 bg-gradient-to-r from-gold to-gold-light mb-8"></div>
+          <div class="space-y-3">
+            <div class="flex items-center gap-4 p-4 rounded-xl glass-card"><div class="gold-dot"></div><span class="text-sm" style="color:var(--text-2)">Reestruturação financeira completa</span></div>
+            <div class="flex items-center gap-4 p-4 rounded-xl glass-card"><div class="gold-dot"></div><span class="text-sm" style="color:var(--text-2)">Evolução de perfil e rating</span></div>
+            <div class="flex items-center gap-4 p-4 rounded-xl glass-card"><div class="gold-dot"></div><span class="text-sm" style="color:var(--text-2)">Regularização de pendências</span></div>
+            <div class="flex items-center gap-4 p-4 rounded-xl glass-card"><div class="gold-dot"></div><span class="text-sm" style="color:var(--text-2)">Posicionamento bancário estratégico</span></div>
+            <div class="flex items-center gap-4 p-4 rounded-xl glass-card"><div class="gold-dot"></div><span class="text-sm" style="color:var(--text-2)">Preparação para acesso ao crédito</span></div>
+          </div>
+        </div>
+        <div class="reveal flex flex-col justify-center">
+          <div class="mb-4"><span class="section-label">Transparência Total</span></div>
+          <div class="space-y-6">
+            <div class="quote-card"><p class="text-base" style="color:var(--text-2)"><strong class="text-white">O crédito não é automático.</strong><br>É construído com base em perfil e estratégia.</p></div>
+            <div class="quote-card"><p class="text-base" style="color:var(--text-2)"><strong class="text-white">Não trabalhamos com promessas.</strong><br>Trabalhamos com método e construção real.</p></div>
+            <div class="quote-card"><p class="text-base" style="color:var(--text-2)"><strong class="text-white">Cada caso é único.</strong><br>O resultado depende do perfil e do comprometimento.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ============================================
+       PRODUTOS
+  ============================================ -->
+  <section class="relative py-28 sm:py-36" id="produtos">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="mb-16 reveal">
+        <span class="section-label mb-4 inline-block">Soluções Avulsas</span>
+        <h2 class="font-heading text-[clamp(2.2rem,5.5vw,3.8rem)] leading-[1.02] tracking-[-0.01em]"><span class="heading-fade">Tipos de</span> <span class="gold-text">Produtos Disponíveis</span></h2>
+        <div class="h-[2px] w-16 bg-gradient-to-r from-gold to-gold-light mt-4 mb-4"></div>
+        <p class="text-sm" style="color:var(--text-3)">Para quem já possui perfil estruturado e precisa de acesso direto.</p>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+        <div class="product-card reveal"><h4 class="font-heading text-[0.95rem] text-white">Financiamento Imobiliário</h4></div>
+        <div class="product-card reveal"><h4 class="font-heading text-[0.95rem] text-white">Financiamento de Veículos</h4></div>
+        <div class="product-card reveal"><h4 class="font-heading text-[0.95rem] text-white">Home Equity PJ</h4></div>
+        <div class="product-card reveal"><h4 class="font-heading text-[0.95rem] text-white">Empréstimo c/ Garantia Veículo</h4></div>
+        <div class="product-card reveal"><h4 class="font-heading text-[0.95rem] text-white">Home Equity</h4></div>
+        <div class="product-card reveal"><h4 class="font-heading text-[0.95rem] text-white">Consórcio de Motos</h4></div>
+        <div class="product-card reveal"><h4 class="font-heading text-[0.95rem] text-white">Consórcio de Automóveis</h4></div>
+        <div class="product-card reveal"><h4 class="font-heading text-[0.95rem] text-white">Consórcio de Imóveis</h4></div>
+        <div class="product-card reveal"><h4 class="font-heading text-[0.95rem] text-white">Capital de Giro</h4></div>
+        <div class="product-card reveal"><h4 class="font-heading text-[0.95rem] text-white">Crédito Pessoal</h4></div>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-4">
+        <div class="product-card reveal"><h4 class="font-heading text-[0.95rem] text-white">Reestruturação de crédito</h4></div>
+        <div class="product-card reveal"><h4 class="font-heading text-[0.95rem] text-white">Otimização de perfil bancário</h4></div>
+        <div class="product-card reveal"><h4 class="font-heading text-[0.95rem] text-white">Regularização de restrições</h4></div>
+        <div class="product-card reveal"><h4 class="font-heading text-[0.95rem] text-white">Assessoria Financeira</h4></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ============================================
+       FAQ
+  ============================================ -->
+  <section class="relative py-28 sm:py-36" id="faq">
+    <div class="max-w-3xl mx-auto px-5 sm:px-8">
+      <div class="text-center mb-16 reveal">
+        <span class="section-label mb-4 inline-block">Dúvidas Frequentes</span>
+        <h2 class="font-heading text-[clamp(2.2rem,5.5vw,3.5rem)] leading-[1.02] tracking-[-0.01em]"><span class="heading-fade">Perguntas</span> <span class="gold-text">Frequentes</span></h2>
+      </div>
+      <div class="reveal">
+        <div class="faq-item py-5"><button class="faq-trigger w-full flex items-center justify-between text-left gap-4"><span class="font-heading text-lg text-white">O que é o diagnóstico financeiro?</span><span class="faq-icon text-xl gold-text flex-shrink-0 font-light">+</span></button><div class="faq-answer"><p class="text-sm pt-3 pb-2" style="color:var(--text-2)">É uma varredura completa do seu CPF nos últimos 5 anos, incluindo análise no Serasa, SPC, Boa Vista e Banco Central (SCR). O investimento de R$ 297 é 100% abatido na contratação de qualquer plano.</p></div></div>
+        <div class="faq-item py-5"><button class="faq-trigger w-full flex items-center justify-between text-left gap-4"><span class="font-heading text-lg text-white">Quanto tempo leva para ter acesso ao crédito?</span><span class="faq-icon text-xl gold-text flex-shrink-0 font-light">+</span></button><div class="faq-answer"><p class="text-sm pt-3 pb-2" style="color:var(--text-2)">O prazo depende do seu perfil e plano escolhido. Essencial: 3 meses, Estratégico: 6 meses, Black: 12 meses. O crédito é construído com base em perfil e estratégia.</p></div></div>
+        <div class="faq-item py-5"><button class="faq-trigger w-full flex items-center justify-between text-left gap-4"><span class="font-heading text-lg text-white">O que é o Cartão Virtual ETF?</span><span class="faq-icon text-xl gold-text flex-shrink-0 font-light">+</span></button><div class="faq-answer"><p class="text-sm pt-3 pb-2" style="color:var(--text-2)">Cada plano inclui um cartão virtual (Platinum, Gold ou Black) com limite inicial de 50% do valor investido. O limite cresce gradativamente.</p></div></div>
+        <div class="faq-item py-5"><button class="faq-trigger w-full flex items-center justify-between text-left gap-4"><span class="font-heading text-lg text-white">Posso contratar produtos avulsos?</span><span class="faq-icon text-xl gold-text flex-shrink-0 font-light">+</span></button><div class="faq-answer"><p class="text-sm pt-3 pb-2" style="color:var(--text-2)">Sim. Para quem já possui perfil estruturado, oferecemos acesso direto a financiamentos, consórcios, capital de giro e crédito pessoal.</p></div></div>
+        <div class="faq-item py-5"><button class="faq-trigger w-full flex items-center justify-between text-left gap-4"><span class="font-heading text-lg text-white">Vocês garantem aprovação de crédito?</span><span class="faq-icon text-xl gold-text flex-shrink-0 font-light">+</span></button><div class="faq-answer"><p class="text-sm pt-3 pb-2" style="color:var(--text-2)">Não. Trabalhamos com transparência total. O crédito não é automático — é construído com método e construção real. Cada caso é único.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ============================================
+       CTA FINAL — cinematic
+  ============================================ -->
+  <section class="relative py-32 sm:py-40 overflow-hidden clip-reveal" id="cta">
+    <canvas id="cta-canvas" class="absolute inset-0 z-0" style="pointer-events:none"></canvas>
+    <div class="relative z-10 max-w-4xl mx-auto px-5 sm:px-8 text-center">
+      <div class="reveal">
+        <span class="section-label mb-6 inline-block">Private Banking para Traders</span>
+        <h2 class="font-heading text-[clamp(3rem,7.5vw,5.5rem)] leading-[0.9] tracking-[-0.02em] mb-6">
+          <span class="cta-word block overflow-hidden"><span class="cta-word-inner block heading-fade">Estrutura.</span></span>
+          <span class="cta-word block overflow-hidden"><span class="cta-word-inner block gold-text">Organização.</span></span>
+          <span class="cta-word block overflow-hidden"><span class="cta-word-inner block heading-fade">Escala.</span></span>
+        </h2>
+        <p class="text-lg max-w-lg mx-auto mb-10" style="color:var(--text-2)">Não prometemos milagres.<br><strong class="text-white">Trabalhamos com método,</strong> estratégia e construção de perfil.</p>
+        <a href="#diagnostico" class="btn-gold magnetic text-base !px-10 !py-4">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          Iniciar Diagnóstico
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="border-t py-16" style="border-color:var(--border-subtle);background:var(--bg-1)">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+        <div>
+          <div class="flex items-center mb-4"><span class="text-2xl font-black tracking-tight text-white" style="font-family:'DM Sans'">ETF</span><span class="w-[2px] h-6 bg-gold/40 mx-2"></span><span class="text-xs font-medium" style="color:var(--text-3)">Open Finance</span></div>
+          <p class="text-sm mb-4" style="color:var(--text-3)">Fintech especializada em crédito.<br>Private Banking para Traders.</p>
+          <p class="text-xs" style="color:var(--text-3)">etfopenfinance.com.br</p>
+        </div>
+        <div><h4 class="font-heading text-base text-white mb-4">Navegação</h4><div class="space-y-2"><a href="#problema" class="block text-sm hover:text-gold transition-colors" style="color:var(--text-3)">O Problema</a><a href="#metodo" class="block text-sm hover:text-gold transition-colors" style="color:var(--text-3)">Método</a><a href="#diagnostico" class="block text-sm hover:text-gold transition-colors" style="color:var(--text-3)">Diagnóstico</a><a href="#planos" class="block text-sm hover:text-gold transition-colors" style="color:var(--text-3)">Planos</a></div></div>
+        <div><h4 class="font-heading text-base text-white mb-4">Soluções</h4><div class="space-y-2"><a href="#produtos" class="block text-sm hover:text-gold transition-colors" style="color:var(--text-3)">Financiamentos</a><a href="#produtos" class="block text-sm hover:text-gold transition-colors" style="color:var(--text-3)">Consórcios</a><a href="#produtos" class="block text-sm hover:text-gold transition-colors" style="color:var(--text-3)">Capital de Giro</a></div></div>
+        <div><h4 class="font-heading text-base text-white mb-4">Contato</h4><div class="space-y-2"><a href="#" class="block text-sm hover:text-gold transition-colors" style="color:var(--text-3)">WhatsApp</a><a href="#" class="block text-sm hover:text-gold transition-colors" style="color:var(--text-3)">Instagram</a><a href="#" class="block text-sm hover:text-gold transition-colors" style="color:var(--text-3)">E-mail</a></div></div>
+      </div>
+      <div class="divider mb-8"></div>
+      <div class="flex flex-col sm:flex-row justify-between items-center gap-4">
+        <p class="text-xs" style="color:var(--text-3)">Confidencial · ETF Open Finance · Todos os direitos reservados · 2026</p>
+        <p class="text-xs" style="color:var(--text-3)">Feito com estratégia e precisão.</p>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ============================================
+       SCRIPTS
+  ============================================ -->
+  <!-- Three.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <!-- Lenis -->
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+
+  <script>
+  (function(){
+    'use strict';
+
+    // ========================================
+    // THREE.JS — 3D HERO SCENE (background)
+    // ========================================
+    function init3DHero() {
+      const canvas = document.getElementById('hero-canvas');
+      if (!canvas || typeof THREE === 'undefined') return;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(60, canvas.clientWidth / canvas.clientHeight, 0.1, 100);
+      camera.position.z = 5;
+
+      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+      renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+      const goldMat = new THREE.MeshStandardMaterial({ color: 0xC9A84C, metalness: 0.9, roughness: 0.15, emissive: 0xC9A84C, emissiveIntensity: 0.05 });
+      const wireMat = new THREE.MeshStandardMaterial({ color: 0xC9A84C, metalness: 0.8, roughness: 0.2, wireframe: true, transparent: true, opacity: 0.12 });
+
+      const torus = new THREE.Mesh(new THREE.TorusGeometry(1.2, 0.04, 16, 100), goldMat);
+      torus.position.set(2.5, 0.5, -1); torus.rotation.x = 0.7; scene.add(torus);
+      const ico = new THREE.Mesh(new THREE.IcosahedronGeometry(0.8, 0), wireMat);
+      ico.position.set(-2.5, -0.5, -2); scene.add(ico);
+      const oct = new THREE.Mesh(new THREE.OctahedronGeometry(0.5, 0), goldMat);
+      oct.position.set(1, -2, -1.5); scene.add(oct);
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(0.6, 0.02, 8, 60), goldMat);
+      ring.position.set(-1.5, 2, -2); ring.rotation.x = 1.2; scene.add(ring);
+
+      const pGeo = new THREE.BufferGeometry();
+      const pCount = 80; const pPos = new Float32Array(pCount * 3);
+      for (let i = 0; i < pCount * 3; i += 3) { pPos[i] = (Math.random()-0.5)*12; pPos[i+1] = (Math.random()-0.5)*8; pPos[i+2] = (Math.random()-0.5)*6-2; }
+      pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+      scene.add(new THREE.Points(pGeo, new THREE.PointsMaterial({ color: 0xC9A84C, size: 0.02, transparent: true, opacity: 0.35 })));
+
+      scene.add(new THREE.AmbientLight(0x222222, 0.5));
+      const pl1 = new THREE.PointLight(0xC9A84C, 1.5, 20); pl1.position.set(3, 3, 3); scene.add(pl1);
+      const pl2 = new THREE.PointLight(0x445566, 0.8, 20); pl2.position.set(-3, -2, 2); scene.add(pl2);
+
+      let mx = 0, my = 0;
+      document.addEventListener('mousemove', (e) => { mx = (e.clientX/window.innerWidth-0.5)*2; my = (e.clientY/window.innerHeight-0.5)*2; });
+
+      function animate() {
+        requestAnimationFrame(animate);
+        const t = Date.now() * 0.001;
+        torus.rotation.x = 0.7 + Math.sin(t*0.5)*0.2; torus.rotation.y += 0.003; torus.position.y = 0.5 + Math.sin(t*0.6)*0.3;
+        ico.rotation.x += 0.005; ico.rotation.y += 0.007; ico.position.y = -0.5 + Math.sin(t*0.4)*0.4;
+        oct.rotation.x += 0.008; oct.rotation.z += 0.006; oct.position.y = -2 + Math.sin(t*0.7)*0.2;
+        ring.rotation.z += 0.004; ring.position.y = 2 + Math.sin(t*0.3)*0.3;
+        camera.position.x += (mx*0.3 - camera.position.x)*0.02;
+        camera.position.y += (-my*0.2 - camera.position.y)*0.02;
+        camera.lookAt(0, 0, 0);
+        renderer.render(scene, camera);
+      }
+      animate();
+      window.addEventListener('resize', () => { camera.aspect = canvas.clientWidth/canvas.clientHeight; camera.updateProjectionMatrix(); renderer.setSize(canvas.clientWidth, canvas.clientHeight); });
+    }
+
+    // ========================================
+    // HERO CARD — 3D TILT + HOLOGRAPHIC + PARTICLES
+    // ========================================
+    function initHoloCard() {
+      const card = document.getElementById('heroCard');
+      if (!card) return;
+
+      const foil = document.getElementById('holoFoil');
+      const reflection = document.getElementById('cardReflection');
+      const particleCanvas = document.getElementById('cardParticles');
+
+      let isHovering = false;
+      let currentRotX = 0, currentRotY = 0;
+      let targetRotX = 0, targetRotY = 0;
+
+      // -- 3D Tilt on mouse --
+      card.addEventListener('mouseenter', () => {
+        isHovering = true;
+        card.style.animationPlayState = 'paused';
+        if (foil) foil.style.opacity = '1';
+      });
+
+      card.addEventListener('mouseleave', () => {
+        isHovering = false;
+        targetRotX = 0;
+        targetRotY = 0;
+        card.style.animationPlayState = '';
+        if (foil) foil.style.opacity = '0';
+      });
+
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width;   // 0..1
+        const y = (e.clientY - rect.top) / rect.height;    // 0..1
+        const centerX = x - 0.5;
+        const centerY = y - 0.5;
+
+        targetRotY = centerX * 25;   // degrees
+        targetRotX = -centerY * 20;
+
+        // Move holographic angle with mouse
+        const angle = Math.atan2(centerY, centerX) * (180 / Math.PI) + 180;
+        if (foil) foil.style.setProperty('--holo-angle', angle + 'deg');
+
+        // Move light reflection
+        if (reflection) {
+          reflection.style.left = (x * 100) + '%';
+          reflection.style.top = (y * 100) + '%';
+        }
+      });
+
+      // Smooth interpolation loop
+      function animateCard() {
+        currentRotX += (targetRotX - currentRotX) * 0.08;
+        currentRotY += (targetRotY - currentRotY) * 0.08;
+
+        if (isHovering) {
+          card.style.transform = `rotateX(${currentRotX}deg) rotateY(${currentRotY}deg) scale(1.03)`;
+        }
+
+        requestAnimationFrame(animateCard);
+      }
+      animateCard();
+
+      // -- Floating gold particles (canvas 2D) --
+      if (!particleCanvas) return;
+      const ctx = particleCanvas.getContext('2d');
+      const dpr = Math.min(window.devicePixelRatio, 2);
+      const pw = particleCanvas.offsetWidth;
+      const ph = particleCanvas.offsetHeight;
+      particleCanvas.width = pw * dpr;
+      particleCanvas.height = ph * dpr;
+      ctx.scale(dpr, dpr);
+
+      const particles = [];
+      for (let i = 0; i < 35; i++) {
+        particles.push({
+          x: Math.random() * pw,
+          y: Math.random() * ph,
+          r: Math.random() * 1.8 + 0.4,
+          vx: (Math.random() - 0.5) * 0.3,
+          vy: (Math.random() - 0.5) * 0.3,
+          alpha: Math.random() * 0.3 + 0.08,
+          pulse: Math.random() * Math.PI * 2,
+        });
+      }
+
+      function drawParticles() {
+        ctx.clearRect(0, 0, pw, ph);
+        const t = Date.now() * 0.001;
+
+        particles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0 || p.x > pw) p.vx *= -1;
+          if (p.y < 0 || p.y > ph) p.vy *= -1;
+
+          const flicker = Math.sin(t * 1.5 + p.pulse) * 0.15 + 0.85;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(201,168,76,${p.alpha * flicker})`;
+          ctx.fill();
+
+          // Small glow
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r * 3, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(201,168,76,${p.alpha * flicker * 0.15})`;
+          ctx.fill();
+        });
+
+        requestAnimationFrame(drawParticles);
+      }
+      drawParticles();
+    }
+
+    // ========================================
+    // THREE.JS — CTA PARTICLES
+    // ========================================
+    function initCtaParticles() {
+      const canvas = document.getElementById('cta-canvas');
+      if (!canvas || typeof THREE === 'undefined') return;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(60, canvas.clientWidth / canvas.clientHeight, 0.1, 50);
+      camera.position.z = 5;
+
+      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true });
+      renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+      const geo = new THREE.BufferGeometry();
+      const count = 150;
+      const pos = new Float32Array(count * 3);
+      for (let i = 0; i < count * 3; i += 3) {
+        pos[i] = (Math.random() - 0.5) * 14;
+        pos[i+1] = (Math.random() - 0.5) * 8;
+        pos[i+2] = (Math.random() - 0.5) * 6 - 2;
+      }
+      geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      const mat = new THREE.PointsMaterial({ color: 0xC9A84C, size: 0.025, transparent: true, opacity: 0.3 });
+      const points = new THREE.Points(geo, mat);
+      scene.add(points);
+
+      function animate() {
+        requestAnimationFrame(animate);
+        points.rotation.y += 0.0005;
+        points.rotation.x += 0.0002;
+        renderer.render(scene, camera);
+      }
+      animate();
+
+      window.addEventListener('resize', () => {
+        camera.aspect = canvas.clientWidth / canvas.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+      });
+    }
+
+    // ========================================
+    // MAIN INIT
+    // ========================================
+    function initPage() {
+      if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined' || typeof Lenis === 'undefined' || typeof THREE === 'undefined') {
+        setTimeout(initPage, 50);
+        return;
+      }
+
+      gsap.registerPlugin(ScrollTrigger);
+
+      // ---- ACCESSIBILITY: reduced motion ----
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReducedMotion) {
+        gsap.globalTimeline.timeScale(100);
+        ScrollTrigger.config({ limitCallbacks: true });
+        document.getElementById('loader')?.classList.add('done');
+        const blindsEl = document.getElementById('loaderBlinds');
+        if (blindsEl) blindsEl.style.display = 'none';
+      }
+
+      // Init 3D scenes
+      init3DHero();
+      initHoloCard();
+      initCtaParticles();
+
+      // ---- LENIS ----
+      const lenis = new Lenis({ lerp: 0.08, smoothWheel: true, wheelMultiplier: 0.8 });
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add((time) => lenis.raf(time * 1000));
+      gsap.ticker.lagSmoothing(0);
+
+      // ---- CINEMATIC PRELOADER ----
+      const loader = document.getElementById('loader');
+      const loaderCounter = document.getElementById('loaderCounter');
+      const loaderBar = document.getElementById('loaderBar');
+      const loaderBlinds = document.getElementById('loaderBlinds');
+      const blinds = loaderBlinds ? loaderBlinds.querySelectorAll('.loader-blind') : [];
+
+      const loaderTl = gsap.timeline();
+      // Phase 1: Counter 0→100
+      loaderTl.to({ val: 0 }, {
+        val: 100, duration: 2, ease: 'power2.inOut',
+        onUpdate: function() {
+          const v = Math.round(this.targets()[0].val);
+          if (loaderCounter) loaderCounter.textContent = v;
+          if (loaderBar) loaderBar.style.width = v + '%';
+        }
+      })
+      // Phase 2: Fade out loader content
+      .to(loader, { opacity: 0, duration: 0.3, ease: 'power2.in' }, '+=0.2')
+      .set(loader, { display: 'none' })
+      // Phase 3: Blinds slide up
+      .to(blinds, {
+        scaleY: 0, transformOrigin: 'top', duration: 0.7,
+        stagger: { each: 0.08, from: 'center' },
+        ease: 'power4.inOut',
+      }, '-=0.2')
+      .set(loaderBlinds, { display: 'none' });
+
+      // ---- SCROLL PROGRESS ----
+      ScrollTrigger.create({
+        trigger: document.body, start: 'top top', end: 'bottom bottom',
+        onUpdate: (self) => gsap.set('#scrollProgress', { scaleX: self.progress })
+      });
+
+      // ---- NAVBAR ----
+      ScrollTrigger.create({
+        start: 'top -80',
+        onUpdate: (self) => document.getElementById('navbar').classList.toggle('scrolled', self.progress > 0)
+      });
+
+      // ---- DUAL CUSTOM CURSOR ----
+      const cursorDot = document.getElementById('cursorDot');
+      const cursorRing = document.getElementById('cursorRing');
+      const glow = document.getElementById('cursorGlow');
+      const isTouch = window.matchMedia('(hover: none)').matches;
+
+      if (!isTouch && cursorDot && cursorRing) {
+        document.addEventListener('mousemove', (e) => {
+          gsap.to(cursorDot, { x: e.clientX, y: e.clientY, duration: 0.08, ease: 'power2.out' });
+          gsap.to(cursorRing, { x: e.clientX, y: e.clientY, duration: 0.25, ease: 'power2.out' });
+          gsap.to(glow, { x: e.clientX, y: e.clientY, duration: 0.5, ease: 'power2.out' });
+        });
+        document.addEventListener('mouseenter', () => {
+          gsap.to([cursorDot, cursorRing, glow], { opacity: 1, duration: 0.3 });
+        });
+        document.addEventListener('mouseleave', () => {
+          gsap.to([cursorDot, cursorRing, glow], { opacity: 0, duration: 0.3 });
+        });
+        // State changes on interactive elements
+        document.querySelectorAll('a, button, .btn-gold, .btn-outline, .magnetic, .tilt-card, .faq-trigger, .plan-card').forEach(el => {
+          el.addEventListener('mouseenter', () => { cursorRing.classList.add('hover'); cursorDot.classList.add('hover'); });
+          el.addEventListener('mouseleave', () => { cursorRing.classList.remove('hover'); cursorDot.classList.remove('hover'); });
+        });
+      }
+
+      // ---- HERO ANIMATIONS ----
+      const heroTl = gsap.timeline({ delay: 3.2 });
+      heroTl
+        .from('.hero-badge', { y: 30, opacity: 0, duration: 0.6, ease: 'power3.out' })
+        .from('.hero-line-inner', { y: '110%', rotateX: -15, stagger: 0.12, duration: 1, ease: 'power4.out' }, '-=0.2')
+        .to('.hero-desc', { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' }, '-=0.5')
+        .to('.hero-ctas', { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }, '-=0.3')
+        .to('.hero-tags', { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out' }, '-=0.2')
+        .to('.hero-card-wrap', { opacity: 1, x: 0, duration: 1, ease: 'power3.out' }, '-=0.8');
+
+      // ---- SCROLL REVEAL (enhanced with 3D rotateX) ----
+      gsap.utils.toArray('.reveal').forEach((el) => {
+        gsap.from(el, {
+          scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none none' },
+          y: 50, opacity: 0, rotationX: -8, transformOrigin: 'top center',
+          duration: 1, ease: 'power3.out',
+        });
+      });
+
+      // ---- CLIP-PATH SECTION REVEALS ----
+      gsap.utils.toArray('.clip-reveal').forEach((section) => {
+        gsap.fromTo(section,
+          { clipPath: 'inset(100% 0 0 0)' },
+          {
+            clipPath: 'inset(0% 0 0 0)',
+            scrollTrigger: { trigger: section, start: 'top 85%', end: 'top 30%', scrub: 0.8 },
+            ease: 'none',
+          }
+        );
+      });
+
+      // ---- PARALLAX DEPTH ORBS ----
+      gsap.utils.toArray('.hero-orb').forEach((orb) => {
+        const speed = parseFloat(orb.dataset.speed) || -0.3;
+        gsap.to(orb, {
+          y: () => speed * 300,
+          ease: 'none',
+          scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: 0.5 }
+        });
+      });
+
+      // ---- SCROLL VELOCITY SKEW ----
+      let currentSkew = 0;
+      let targetSkew = 0;
+      ScrollTrigger.create({
+        onUpdate: (self) => {
+          targetSkew = Math.min(Math.max(self.getVelocity() * -0.002, -4), 4);
+        }
+      });
+      gsap.ticker.add(() => {
+        currentSkew += (targetSkew - currentSkew) * 0.1;
+        targetSkew *= 0.92;
+        gsap.set('.skew-scroll', { skewY: currentSkew });
+      });
+
+      // ---- ORIGIN STEPS STAGGER ----
+      gsap.from('.origin-step', {
+        scrollTrigger: { trigger: '.origin-step', start: 'top 85%' },
+        x: 40, opacity: 0, stagger: 0.15, duration: 0.8, ease: 'power3.out',
+      });
+
+      // ---- METHOD CARDS STAGGER ----
+      gsap.from('.method-card', {
+        scrollTrigger: { trigger: '.method-card', start: 'top 80%' },
+        y: 60, opacity: 0, stagger: 0.15, duration: 0.9, ease: 'power3.out',
+      });
+
+      // ---- CTA WORD REVEAL ----
+      ScrollTrigger.create({
+        trigger: '#cta',
+        start: 'top 70%',
+        onEnter: () => {
+          gsap.from('.cta-word-inner', { y: '110%', stagger: 0.12, duration: 1, ease: 'power4.out' });
+        },
+        once: true,
+      });
+
+      // ---- BIG NUMBERS PARALLAX ----
+      gsap.utils.toArray('.big-num').forEach((el) => {
+        gsap.to(el, {
+          scrollTrigger: { trigger: el.parentElement, scrub: 1.5 },
+          y: -40, ease: 'none',
+        });
+      });
+
+      // ---- COUNTER ANIMATION ----
+      gsap.utils.toArray('.counter').forEach((el) => {
+        const target = parseInt(el.dataset.target);
+        const suffix = el.dataset.suffix || '';
+        const obj = { val: 0 };
+        gsap.to(obj, {
+          scrollTrigger: { trigger: el, start: 'top 85%' },
+          val: target, duration: 2.5, ease: 'power2.out',
+          onUpdate: () => { el.textContent = Math.round(obj.val) + suffix; }
+        });
+      });
+
+      // ---- MAGNETIC BUTTONS (enhanced with inner parallax) ----
+      document.querySelectorAll('.magnetic').forEach((btn) => {
+        btn.addEventListener('mousemove', (e) => {
+          const r = btn.getBoundingClientRect();
+          const dx = (e.clientX - r.left - r.width/2);
+          const dy = (e.clientY - r.top - r.height/2);
+          gsap.to(btn, { x: dx * 0.3, y: dy * 0.3, duration: 0.3, ease: 'power2.out' });
+          // Inner content moves slightly more for parallax depth
+          const inner = btn.querySelector('svg') || btn.querySelector('span');
+          if (inner) gsap.to(inner, { x: dx * 0.15, y: dy * 0.15, duration: 0.3 });
+        });
+        btn.addEventListener('mouseleave', () => {
+          gsap.to(btn, { x: 0, y: 0, duration: 0.7, ease: 'elastic.out(1,0.3)' });
+          const inner = btn.querySelector('svg') || btn.querySelector('span');
+          if (inner) gsap.to(inner, { x: 0, y: 0, duration: 0.7, ease: 'elastic.out(1,0.3)' });
+        });
+      });
+
+      // ---- 3D TILT CARDS ----
+      document.querySelectorAll('.tilt-card').forEach((card) => {
+        card.addEventListener('mousemove', (e) => {
+          const r = card.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width - 0.5;
+          const y = (e.clientY - r.top) / r.height - 0.5;
+          gsap.to(card, { rotateY: x * 10, rotateX: -y * 10, duration: 0.4, ease: 'power2.out', transformPerspective: 800 });
+          card.style.setProperty('--shine-x', `${(x+0.5)*100}%`);
+          card.style.setProperty('--shine-y', `${(y+0.5)*100}%`);
+        });
+        card.addEventListener('mouseleave', () => gsap.to(card, { rotateY: 0, rotateX: 0, duration: 0.6, ease: 'power3.out' }));
+      });
+
+      // ---- HERO CARD CONTINUOUS 3D FLOAT ----
+      gsap.to('#heroCard', {
+        rotateY: 5, rotateX: -3, duration: 3, ease: 'sine.inOut', yoyo: true, repeat: -1,
+        transformPerspective: 800,
+      });
+
+      // ---- FAQ ----
+      document.querySelectorAll('.faq-trigger').forEach((t) => {
+        t.addEventListener('click', () => {
+          const item = t.closest('.faq-item');
+          const wasActive = item.classList.contains('active');
+          document.querySelectorAll('.faq-item').forEach((i) => i.classList.remove('active'));
+          if (!wasActive) item.classList.add('active');
+        });
+      });
+
+      // ---- HAMBURGER ----
+      const hb = document.getElementById('hamburgerBtn');
+      const mm = document.getElementById('mobileMenu');
+      hb.addEventListener('click', () => { hb.classList.toggle('active'); mm.classList.toggle('active'); });
+      mm.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => { hb.classList.remove('active'); mm.classList.remove('active'); }));
+
+      // ---- ANCHOR SMOOTH SCROLL ----
+      document.querySelectorAll('a[href^="#"]').forEach((a) => {
+        a.addEventListener('click', (e) => {
+          e.preventDefault();
+          const t = document.querySelector(a.getAttribute('href'));
+          if (t) lenis.scrollTo(t, { offset: -80 });
+        });
+      });
+
+      // ---- PRODUCT CARDS STAGGER ----
+      gsap.utils.toArray('.product-card').forEach((card, i) => {
+        gsap.from(card, {
+          scrollTrigger: { trigger: card, start: 'top 90%' },
+          y: 30, opacity: 0, duration: 0.5, delay: i * 0.03, ease: 'power3.out',
+        });
+      });
+    }
+
+    // Start
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initPage);
+    } else {
+      initPage();
+    }
+  })();
+  </script>
+
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FinancialService","name":"ETF Open Finance","description":"Fintech especializada em crédito para traders.","url":"https://etfopenfinance.com.br","founder":[{"@type":"Person","name":"Gabriel Rubim"},{"@type":"Person","name":"Davi Medeiros"}],"areaServed":"BR"}
+  </script>
+</body>
+</html>
